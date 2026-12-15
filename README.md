@@ -109,8 +109,6 @@ Repeat for `avut_human` and `omnivideobench` with their corresponding annotation
 
 Precomputed target TFLOPs are provided in `configs/budget_targets/` for all supported model, retention, and benchmark combinations. The fixed-budget solver loads these targets during evaluation; no target measurement or generation step is required.
 
-The release includes 27 target files covering 7B, 9B, and 30B; R25, R15, and R10; and AVUT, WorldSense, and OmniVideoBench. Keep these files in their supplied locations when running evaluation.
-
 ### Quick start without an encoder cache
 
 Omit `--encoder-cache` to run online encoding. A one-document run is useful for checking the environment and paths before launching a full evaluation:
@@ -158,8 +156,6 @@ bash scripts/run_9b.sh --gpu 0,1 --ratios 25 15 10 \
   --output outputs/omnivinci_9b
 ```
 
-The Qwen and OmniVinci caches have different formats and are not interchangeable. These commands assume compatible caches already exist; dataset preparation does not generate encoder features. Through these launchers, 30B and 9B existing caches require `read` mode; 7B additionally supports `readwrite` and `verify`.
-
 <a id="repository-structure"></a>
 
 ## Repository structure
@@ -192,7 +188,7 @@ ReLay/
 
 The ReLay code is released under the [Apache License 2.0](LICENSE).
 
-See [NOTICE](NOTICE) for attribution and [`third-party-license/`](third-party-license/)
+See [NOTICE](NOTICE) for attribution and [third-party-license/](third-party-license/)
 for their license texts. Third-party components retain their original licenses.
 
 Model weights and benchmark datasets remain subject to the terms of their
