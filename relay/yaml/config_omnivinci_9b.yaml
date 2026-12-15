@@ -1,0 +1,88 @@
+# ReLay method parameters for native OmniVinci-9B.
+schema: relay-method-config-v1
+
+# Budget mode: fixed (YAML Y/Z and dynamic X).
+# Historical replay code and evidence are preserved under archive/.
+budget_mode: fixed
+model: omnivinci_9b
+method: relay
+profile_ids:
+  '25': omnivinci_9b_r25
+  '15': omnivinci_9b_r15
+  '10': omnivinci_9b_r10
+prior_path: ${ROOT}/configs/priors/avskills_modality_matrix_946_9b.json
+max_num_frames:
+  avut_human: 128
+  worldsense: 128
+  omnivideobench: 256
+
+# Per-ratio audio allocation and optional initial-input settings.
+ratio_settings:
+  '25':
+    baseline_audio_scale: '0.6'
+  '15':
+    baseline_audio_scale: '0.65'
+  '10':
+    baseline_audio_scale: '0.65'
+    pre_llm:
+      audio_fraction: 0.55034951055
+      video_input_fraction: 0.275174755275
+
+# Model arguments and execution options shared with the evaluation backend.
+execution_profiles: ${ROOT}/configs/profiles/omnivinci_9b.json
+
+# Fractions of original tokens. B2/B3 denominators are Na+Nv.
+# Initial R10 55/27.5 display values retain historical full precision.
+# Boundaries are 1-based: restore/X, Y, Z, AV removal.
+fixed_budget:
+  boundaries:
+  - 5
+  - 16
+  - 21
+  - 23
+  ratios:
+    '25':
+      initial_audio: 0.8
+      initial_video: 0.35
+      b2: 0.14
+      b3: 0.1
+      tolerance: 0.001
+      target:
+        cost_definition: dense_decoder_text_head_selector_mad1
+        by_task:
+          avut_human:
+            path: ${ROOT}/configs/budget_targets/9b/r25/avut_human.json
+          worldsense:
+            path: ${ROOT}/configs/budget_targets/9b/r25/worldsense.json
+          omnivideobench:
+            path: ${ROOT}/configs/budget_targets/9b/r25/omnivideobench.json
+    '15':
+      initial_audio: 0.8
+      initial_video: 0.35
+      b2: 0.07
+      b3: 0.05
+      tolerance: 0.001
+      target:
+        cost_definition: dense_decoder_text_head_selector_mad1
+        by_task:
+          avut_human:
+            path: ${ROOT}/configs/budget_targets/9b/r15/avut_human.json
+          worldsense:
+            path: ${ROOT}/configs/budget_targets/9b/r15/worldsense.json
+          omnivideobench:
+            path: ${ROOT}/configs/budget_targets/9b/r15/omnivideobench.json
+    '10':
+      initial_audio: 0.55034951055
+      initial_video: 0.275174755275
+      b2: 0.055
+      b3: 0.04
+      tolerance: 0.001
+      target:
+        cost_definition: dense_decoder_text_head_selector_mad1
+        by_task:
+          avut_human:
+            path: ${ROOT}/configs/budget_targets/9b/r10/avut_human.json
+          worldsense:
+            path: ${ROOT}/configs/budget_targets/9b/r10/worldsense.json
+          omnivideobench:
+            path: ${ROOT}/configs/budget_targets/9b/r10/omnivideobench.json

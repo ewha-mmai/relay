@@ -1,0 +1,25 @@
+{
+  "repository": "nvidia/omnivinci",
+  "revision": "7b3777b1c1f7c4e85f7bdef7b765dee1e76c1b7f",
+  "python_sha256": {
+    "audio_encoder.py": "faac9e77996d931506b9fa69bce76269ec34bc03d9ef1789dc11e1897b6539b4",
+    "auto_processor.py": "3df89854952e8d5c1652f98f8ec537aa35a1eabacbda80531d0cc0261a38bebe",
+    "base_projector.py": "ddfe6e14208d5d4ba4c856cd17cbcf623eaed2e8b2e7c2fbb420360ed41f5a38",
+    "builder.py": "9311e10a756a16cc47468acad23b5a18be4cbf24e3bed85ceb00383ddec345f3",
+    "configuration_vila.py": "e6f26b87ec19bf787d957f0da2aa8b8d5630513d832d2b4672acd24df85dbe1d",
+    "constants.py": "ce951653bb045cd3131cf88bd594a92b77e0e934a2bc62a7c5eb717d62ad6346",
+    "conversation.py": "b7cde48b0c61fb687faf3032e32bb2d1ecbe6f55bc29a319e4fc86bfe438a1f3",
+    "distributed.py": "ed967e21b77d374ef5f933f14ce835ae233bb4311c9fcd5344bd5c981696e591",
+    "media.py": "0f870d79b8740a565d1180411b38d5c16b14d37506d593c79cc121a03580b361",
+    "media_encoder.py": "66d3593051f6660e0a60d6f3f352091a65dd50ff49172d6afdf2c2188be84b1f",
+    "mm_utils.py": "e50e101daa7a7b6cd0f23db1ac9aa54df1fb5d04e9d67a9af70f695f7166e632",
+    "model_utils_packing.py": "4725a18c898d1546d369c7818bbe59a8c4cba7e23e04f80b80afdd7b4d47463a",
+    "modeling_vila.py": "94ac8ee27e227de679a92732b1e781aa3ded48296c8dbb8ecbac9a1ee0d001e2",
+    "qwen_audio_encoder.py": "ee5b36d4bf08a2674716fd3565a97819ace46dbe5e26f6d802ca24ddc17ade63",
+    "siglip_encoder.py": "61c3a724c389ecb025e4c94609ea75409dcaebf801bb66d8868b433cb3efe87f",
+    "sound_base_projector.py": "356de7172e2b3709c74ac43d00661e0d4a89a7ebfe4bcc3967a4ca14c7e943ea",
+    "speech_base_projector.py": "301c72253396729e74de16636fc56f3a4e0d597645c61ba6a4dc5766fd8b1697",
+    "tokenizer_utils.py": "5a7f746c19b983fe44f24bfb3070abe445cf6930e145ea30fe1dc2651fd049bc",
+    "utils.py": "c37b8f5bc5ec00ecdf42c3e428762c46202ba00d2213724672bc424b0be2e3ef"
+  }
+}

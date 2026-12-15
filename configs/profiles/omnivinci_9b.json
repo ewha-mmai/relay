@@ -1,0 +1,129 @@
+{
+  "schema": "relay-model-profiles-v1",
+  "model": "9b",
+  "profiles": {
+    "25": {
+      "avut_human": {
+        "model_args": {
+          "pretrained": "nvidia/omnivinci"
+        },
+        "environment": {
+          "OMNIVINCI_OURS_WINDOW_MODE": "cached",
+          "OMNI_ADAPTIVE_AV_NO_LOG": "1",
+          "OMNI_ADAPTIVE_AV_FAST": "1",
+          "OMNIVINCI_PREFILL_TTFT_FAST": "1",
+          "OMNI_30B_PERF_PREP_FAST": "0"
+        },
+        "runtime": {}
+      },
+      "worldsense": {
+        "model_args": {
+          "pretrained": "nvidia/omnivinci"
+        },
+        "environment": {
+          "OMNIVINCI_OURS_WINDOW_MODE": "cached",
+          "OMNI_ADAPTIVE_AV_NO_LOG": "1",
+          "OMNI_ADAPTIVE_AV_FAST": "1",
+          "OMNIVINCI_PREFILL_TTFT_FAST": "1",
+          "OMNI_30B_PERF_PREP_FAST": "0"
+        },
+        "runtime": {}
+      },
+      "omnivideobench": {
+        "model_args": {
+          "pretrained": "nvidia/omnivinci"
+        },
+        "environment": {
+          "OMNIVINCI_OURS_WINDOW_MODE": "cached",
+          "OMNI_ADAPTIVE_AV_NO_LOG": "1",
+          "OMNI_ADAPTIVE_AV_FAST": "1",
+          "OMNIVINCI_PREFILL_TTFT_FAST": "1",
+          "OMNI_30B_PERF_PREP_FAST": "0"
+        },
+        "runtime": {}
+      }
+    },
+    "15": {
+      "avut_human": {
+        "model_args": {
+          "pretrained": "nvidia/omnivinci"
+        },
+        "environment": {
+          "OMNIVINCI_OURS_WINDOW_MODE": "cached",
+          "OMNI_ADAPTIVE_AV_NO_LOG": "1",
+          "OMNI_ADAPTIVE_AV_FAST": "1",
+          "OMNIVINCI_PREFILL_TTFT_FAST": "1",
+          "OMNI_30B_PERF_PREP_FAST": "0"
+        },
+        "runtime": {}
+      },
+      "worldsense": {
+        "model_args": {
+          "pretrained": "nvidia/omnivinci"
+        },
+        "environment": {
+          "OMNIVINCI_OURS_WINDOW_MODE": "cached",
+          "OMNI_ADAPTIVE_AV_NO_LOG": "1",
+          "OMNI_ADAPTIVE_AV_FAST": "1",
+          "OMNIVINCI_PREFILL_TTFT_FAST": "1",
+          "OMNI_30B_PERF_PREP_FAST": "0"
+        },
+        "runtime": {}
+      },
+      "omnivideobench": {
+        "model_args": {
+          "pretrained": "nvidia/omnivinci"
+        },
+        "environment": {
+          "OMNIVINCI_OURS_WINDOW_MODE": "cached",
+          "OMNI_ADAPTIVE_AV_NO_LOG": "1",
+          "OMNI_ADAPTIVE_AV_FAST": "1",
+          "OMNIVINCI_PREFILL_TTFT_FAST": "1",
+          "OMNI_30B_PERF_PREP_FAST": "0"
+        },
+        "runtime": {}
+      }
+    },
+    "10": {
+      "avut_human": {
+        "model_args": {
+          "pretrained": "nvidia/omnivinci"
+        },
+        "environment": {
+          "OMNIVINCI_OURS_WINDOW_MODE": "cached",
+          "OMNI_ADAPTIVE_AV_NO_LOG": "1",
+          "OMNI_ADAPTIVE_AV_FAST": "1",
+          "OMNIVINCI_PREFILL_TTFT_FAST": "1",
+          "OMNI_30B_PERF_PREP_FAST": "0"
+        },
+        "runtime": {}
+      },
+      "worldsense": {
+        "model_args": {
+          "pretrained": "nvidia/omnivinci"
+        },
+        "environment": {
+          "OMNIVINCI_OURS_WINDOW_MODE": "cached",
+          "OMNI_ADAPTIVE_AV_NO_LOG": "1",
+          "OMNI_ADAPTIVE_AV_FAST": "1",
+          "OMNIVINCI_PREFILL_TTFT_FAST": "1",
+          "OMNI_30B_PERF_PREP_FAST": "0"
+        },
+        "runtime": {}
+      },
+      "omnivideobench": {
+        "model_args": {
+          "pretrained": "nvidia/omnivinci"
+        },
+        "environment": {
+          "OMNIVINCI_OURS_WINDOW_MODE": "cached",
+          "OMNI_ADAPTIVE_AV_NO_LOG": "1",
+          "OMNI_ADAPTIVE_AV_FAST": "1",
+          "OMNIVINCI_PREFILL_TTFT_FAST": "1",
+          "OMNI_30B_PERF_PREP_FAST": "0"
+        },
+        "runtime": {}
+      }
+    }
+  }
+}

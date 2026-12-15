@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.cache/
+*.pt
+*.safetensors
+*.mp4
+*.wav
+analysis_/outputs/
+/artifacts/
+/runs/
+/tests/
+*.log
+
+# Local website export helper
+/scripts/site/
+
+# Website is published separately on gh-pages
+/docs/

@@ -1,0 +1,216 @@
+{
+  "schema": "relay-model-profiles-v1",
+  "model": "7b",
+  "profiles": {
+    "25": {
+      "avut_human": {
+        "model_args": {
+          "attn_implementation": "flash_attention_2",
+          "device_map": "cuda:0",
+          "model_dtype": "bf16",
+          "pretrained": "Qwen/Qwen2.5-Omni-7B",
+          "use_custom_video_loader": false,
+          "local_files_only": false
+        },
+        "environment": {
+          "OMP_NUM_THREADS": "4",
+          "OMNI_RESELECT_OPT_CHUNK": "64",
+          "FORCE_QWENVL_VIDEO_READER": "decord",
+          "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+          "OMNI_ADAPTIVE_AV_NO_LOG": "1",
+          "OMNI_ADAPTIVE_AV_FAST": "1",
+          "OMNI_INPUT_PREP_FAST": "1",
+          "OMNI_ROPE_CHUNKS_FAST": "1",
+          "OMNI_AUDIO_TRUNCATION": "false",
+          "OMNI_30B_PERF_PREP_FAST": "0"
+        }
+      },
+      "worldsense": {
+        "model_args": {
+          "attn_implementation": "flash_attention_2",
+          "device_map": "cuda:0",
+          "model_dtype": "bf16",
+          "pretrained": "Qwen/Qwen2.5-Omni-7B",
+          "use_custom_video_loader": false,
+          "local_files_only": false
+        },
+        "environment": {
+          "OMP_NUM_THREADS": "4",
+          "OMNI_RESELECT_OPT_CHUNK": "64",
+          "FORCE_QWENVL_VIDEO_READER": "decord",
+          "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+          "OMNI_ADAPTIVE_AV_NO_LOG": "1",
+          "OMNI_ADAPTIVE_AV_FAST": "1",
+          "OMNI_INPUT_PREP_FAST": "1",
+          "OMNI_ROPE_CHUNKS_FAST": "1",
+          "OMNI_AUDIO_TRUNCATION": "false",
+          "OMNI_30B_PERF_PREP_FAST": "0"
+        }
+      },
+      "omnivideobench": {
+        "model_args": {
+          "attn_implementation": "flash_attention_2",
+          "device_map": "cuda:0",
+          "model_dtype": "bf16",
+          "pretrained": "Qwen/Qwen2.5-Omni-7B",
+          "use_custom_video_loader": false,
+          "local_files_only": false
+        },
+        "environment": {
+          "OMP_NUM_THREADS": "4",
+          "OMNI_RESELECT_OPT_CHUNK": "64",
+          "FORCE_QWENVL_VIDEO_READER": "decord",
+          "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+          "OMNI_ADAPTIVE_AV_NO_LOG": "1",
+          "OMNI_ADAPTIVE_AV_FAST": "1",
+          "OMNI_INPUT_PREP_FAST": "1",
+          "OMNI_ROPE_CHUNKS_FAST": "1",
+          "OMNI_AUDIO_TRUNCATION": "false",
+          "OMNI_30B_PERF_PREP_FAST": "0"
+        }
+      }
+    },
+    "15": {
+      "avut_human": {
+        "model_args": {
+          "attn_implementation": "flash_attention_2",
+          "device_map": "cuda:0",
+          "model_dtype": "bf16",
+          "pretrained": "Qwen/Qwen2.5-Omni-7B",
+          "use_custom_video_loader": false,
+          "local_files_only": false
+        },
+        "environment": {
+          "OMNI_AUDIO_TRUNCATION": "false",
+          "OMNI_ADAPTIVE_AV_NO_LOG": "1",
+          "OMNI_ADAPTIVE_AV_FAST": "1",
+          "OMP_NUM_THREADS": "4",
+          "OMNI_RESELECT_OPT_CHUNK": "64",
+          "FORCE_QWENVL_VIDEO_READER": "decord",
+          "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+          "OMNI_INPUT_PREP_FAST": "1",
+          "OMNI_ROPE_CHUNKS_FAST": "1",
+          "OMNI_30B_PERF_PREP_FAST": "0"
+        }
+      },
+      "worldsense": {
+        "model_args": {
+          "attn_implementation": "flash_attention_2",
+          "device_map": "cuda:0",
+          "model_dtype": "bf16",
+          "pretrained": "Qwen/Qwen2.5-Omni-7B",
+          "use_custom_video_loader": false,
+          "local_files_only": false
+        },
+        "environment": {
+          "OMNI_AUDIO_TRUNCATION": "false",
+          "OMNI_ADAPTIVE_AV_NO_LOG": "1",
+          "OMNI_ADAPTIVE_AV_FAST": "1",
+          "OMP_NUM_THREADS": "4",
+          "OMNI_RESELECT_OPT_CHUNK": "64",
+          "FORCE_QWENVL_VIDEO_READER": "decord",
+          "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+          "OMNI_INPUT_PREP_FAST": "1",
+          "OMNI_ROPE_CHUNKS_FAST": "1",
+          "OMNI_30B_PERF_PREP_FAST": "0"
+        }
+      },
+      "omnivideobench": {
+        "model_args": {
+          "attn_implementation": "flash_attention_2",
+          "device_map": "cuda:0",
+          "model_dtype": "bf16",
+          "pretrained": "Qwen/Qwen2.5-Omni-7B",
+          "use_custom_video_loader": false,
+          "local_files_only": false
+        },
+        "environment": {
+          "OMNI_AUDIO_TRUNCATION": "false",
+          "OMNI_ADAPTIVE_AV_NO_LOG": "1",
+          "OMNI_ADAPTIVE_AV_FAST": "1",
+          "OMP_NUM_THREADS": "4",
+          "OMNI_RESELECT_OPT_CHUNK": "64",
+          "FORCE_QWENVL_VIDEO_READER": "decord",
+          "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+          "OMNI_INPUT_PREP_FAST": "1",
+          "OMNI_ROPE_CHUNKS_FAST": "1",
+          "OMNI_30B_PERF_PREP_FAST": "0"
+        }
+      }
+    },
+    "10": {
+      "avut_human": {
+        "model_args": {
+          "attn_implementation": "flash_attention_2",
+          "device_map": "cuda:0",
+          "model_dtype": "bf16",
+          "pretrained": "Qwen/Qwen2.5-Omni-7B",
+          "use_custom_video_loader": false,
+          "local_files_only": false
+        },
+        "environment": {
+          "OMNI_AUDIO_TRUNCATION": "false",
+          "OMNI_ADAPTIVE_AV_NO_LOG": "1",
+          "OMNI_ADAPTIVE_AV_FAST": "1",
+          "OMP_NUM_THREADS": "4",
+          "OMNI_RESELECT_OPT_CHUNK": "64",
+          "FORCE_QWENVL_VIDEO_READER": "decord",
+          "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+          "OMNI_INPUT_PREP_FAST": "1",
+          "OMNI_ROPE_CHUNKS_FAST": "1",
+          "RELAY_INITIAL_AUDIO_FRACTION": ".55034951055",
+          "RELAY_INITIAL_VIDEO_FRACTION": ".275174755275",
+          "OMNI_30B_PERF_PREP_FAST": "0"
+        }
+      },
+      "worldsense": {
+        "model_args": {
+          "attn_implementation": "flash_attention_2",
+          "device_map": "cuda:0",
+          "model_dtype": "bf16",
+          "pretrained": "Qwen/Qwen2.5-Omni-7B",
+          "use_custom_video_loader": false,
+          "local_files_only": false
+        },
+        "environment": {
+          "OMNI_AUDIO_TRUNCATION": "false",
+          "OMNI_ADAPTIVE_AV_NO_LOG": "1",
+          "OMNI_ADAPTIVE_AV_FAST": "1",
+          "OMP_NUM_THREADS": "4",
+          "OMNI_RESELECT_OPT_CHUNK": "64",
+          "FORCE_QWENVL_VIDEO_READER": "decord",
+          "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+          "OMNI_INPUT_PREP_FAST": "1",
+          "OMNI_ROPE_CHUNKS_FAST": "1",
+          "RELAY_INITIAL_AUDIO_FRACTION": ".55034951055",
+          "RELAY_INITIAL_VIDEO_FRACTION": ".275174755275",
+          "OMNI_30B_PERF_PREP_FAST": "0"
+        }
+      },
+      "omnivideobench": {
+        "model_args": {
+          "attn_implementation": "flash_attention_2",
+          "device_map": "cuda:0",
+          "model_dtype": "bf16",
+          "pretrained": "Qwen/Qwen2.5-Omni-7B",
+          "use_custom_video_loader": false,
+          "local_files_only": false
+        },
+        "environment": {
+          "OMNI_AUDIO_TRUNCATION": "false",
+          "OMNI_ADAPTIVE_AV_NO_LOG": "1",
+          "OMNI_ADAPTIVE_AV_FAST": "1",
+          "OMP_NUM_THREADS": "4",
+          "OMNI_RESELECT_OPT_CHUNK": "64",
+          "FORCE_QWENVL_VIDEO_READER": "decord",
+          "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+          "OMNI_INPUT_PREP_FAST": "1",
+          "OMNI_ROPE_CHUNKS_FAST": "1",
+          "RELAY_INITIAL_AUDIO_FRACTION": ".55034951055",
+          "RELAY_INITIAL_VIDEO_FRACTION": ".275174755275",
+          "OMNI_30B_PERF_PREP_FAST": "0"
+        }
+      }
+    }
+  }
+}

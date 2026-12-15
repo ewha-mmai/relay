@@ -1,0 +1,85 @@
+# ReLay method parameters for Qwen3-Omni-30B.
+schema: relay-method-config-v1
+
+# Budget mode: fixed (YAML Y/Z and dynamic X).
+# Historical replay code and evidence are preserved under archive/.
+budget_mode: fixed
+model: qwen3_30b
+method: relay
+profile_ids:
+  '25': qwen3_30b_r25
+  '15': qwen3_30b_r15
+  '10': qwen3_30b_r10
+
+# Decoder stages are defined once in fixed_budget.boundaries below.
+summary_mode: video
+prior_path: ${ROOT}/configs/priors/avskills_modality_matrix_946_30b.json
+
+# Input sampling.
+fps: 2.0
+max_num_frames:
+  avut_human: 128
+  worldsense: 128
+  omnivideobench: 256
+
+# Model arguments and per-task execution options.
+execution_profiles: ${ROOT}/configs/profiles/qwen3_30b.json
+
+# Fractions of original tokens. B2/B3 denominators are Na+Nv.
+# All Qwen3 profiles preserve initial A80/V35.
+# Boundaries are 1-based: restore/X, Y, Z, AV removal.
+fixed_budget:
+  boundaries:
+  - 5
+  - 16
+  - 34
+  - 40
+  ratios:
+    '25':
+      initial_audio: 0.8
+      initial_video: 0.35
+      b2: 0.3033
+      b3: 0.0847
+      tolerance: 0.003
+      target:
+        cost_definition: normalized
+        by_task:
+          avut_human:
+            path: ${ROOT}/configs/budget_targets/30b/r25/avut_human.json
+          worldsense:
+            path: ${ROOT}/configs/budget_targets/30b/r25/worldsense.json
+          omnivideobench:
+            path: ${ROOT}/configs/budget_targets/30b/r25/omnivideobench.json
+      equation_intermediate: 6144
+    '15':
+      initial_audio: 0.8
+      initial_video: 0.35
+      b2: 0.2478
+      b3: 0.1116
+      tolerance: 0.003
+      target:
+        cost_definition: normalized
+        by_task:
+          avut_human:
+            path: ${ROOT}/configs/budget_targets/30b/r15/avut_human.json
+          worldsense:
+            path: ${ROOT}/configs/budget_targets/30b/r15/worldsense.json
+          omnivideobench:
+            path: ${ROOT}/configs/budget_targets/30b/r15/omnivideobench.json
+      equation_intermediate: 6144
+    '10':
+      initial_audio: 0.8
+      initial_video: 0.35
+      b2: 0.2136
+      b3: 0.0994
+      tolerance: 0.003
+      target:
+        cost_definition: normalized
+        by_task:
+          avut_human:
+            path: ${ROOT}/configs/budget_targets/30b/r10/avut_human.json
+          worldsense:
+            path: ${ROOT}/configs/budget_targets/30b/r10/worldsense.json
+          omnivideobench:
+            path: ${ROOT}/configs/budget_targets/30b/r10/omnivideobench.json
+      equation_intermediate: 6144

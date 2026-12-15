@@ -1,0 +1,9 @@
+{
+  "schema": "relay-cost-targets-v1",
+  "model": "30b",
+  "ratio": 25,
+  "task": "omnivideobench",
+  "cost_definition": "normalized",
+  "tflops": 6.69173968256788,
+  "source_question_count": 1000
+}

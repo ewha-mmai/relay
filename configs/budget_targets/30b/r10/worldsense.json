@@ -1,0 +1,8 @@
+{
+  "schema": "relay-cost-targets-v1",
+  "model": "30b",
+  "ratio": 10,
+  "task": "worldsense",
+  "cost_definition": "normalized",
+  "tflops": 5.157849481616775
+}

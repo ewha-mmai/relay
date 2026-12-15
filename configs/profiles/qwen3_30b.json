@@ -1,0 +1,183 @@
+{
+  "schema": "relay-model-profiles-v1",
+  "model": "30b",
+  "profiles": {
+    "25": {
+      "avut_human": {
+        "model_args": {
+          "attn_implementation": "flash_attention_2",
+          "device_map": "cuda:0",
+          "model_dtype": "bf16",
+          "pretrained": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+          "use_custom_video_loader": false,
+          "local_files_only": false
+        },
+        "environment": {
+          "OMNI_AUDIO_TRUNCATION": "false",
+          "OMNI_ADAPTIVE_AV_NO_LOG": "1",
+          "OMNI_ADAPTIVE_AV_FAST": "1",
+          "OMNI_30B_PERF_PREP_FAST": "0",
+          "OMNI_MOE_ROUTING_EXACT": "1"
+        }
+      },
+      "worldsense": {
+        "model_args": {
+          "attn_implementation": "flash_attention_2",
+          "device_map": "cuda:0",
+          "model_dtype": "bf16",
+          "pretrained": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+          "use_custom_video_loader": false,
+          "local_files_only": false
+        },
+        "environment": {
+          "OMNI_AUDIO_TRUNCATION": "false",
+          "OMNI_ADAPTIVE_AV_NO_LOG": "1",
+          "OMNI_ADAPTIVE_AV_FAST": "1",
+          "OMNI_30B_PERF_PREP_FAST": "0",
+          "OMNI_MOE_ROUTING_EXACT": "1"
+        }
+      },
+      "omnivideobench": {
+        "model_args": {
+          "attn_implementation": "flash_attention_2",
+          "device_map": "cuda:0",
+          "model_dtype": "bf16",
+          "pretrained": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+          "use_custom_video_loader": false,
+          "local_files_only": false
+        },
+        "environment": {
+          "OMNI_AUDIO_TRUNCATION": "false",
+          "OMNI_ADAPTIVE_AV_NO_LOG": "1",
+          "OMNI_ADAPTIVE_AV_FAST": "1",
+          "OMNI_30B_PERF_PREP_FAST": "0",
+          "OMNI_MOE_ROUTING_EXACT": "1"
+        }
+      }
+    },
+    "15": {
+      "avut_human": {
+        "model_args": {
+          "attn_implementation": "flash_attention_2",
+          "device_map": "cuda:0",
+          "model_dtype": "bf16",
+          "pretrained": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+          "use_custom_video_loader": false,
+          "local_files_only": false
+        },
+        "environment": {
+          "OMP_NUM_THREADS": "4",
+          "OMNI_AUDIO_TRUNCATION": "false",
+          "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+          "OMNI_QWEN3_BASELINE_AUDIO_SCALE": "1",
+          "OMNI_ADAPTIVE_AV_NO_LOG": "1",
+          "OMNI_ADAPTIVE_AV_FAST": "1",
+          "OMNI_30B_PERF_PREP_FAST": "0",
+          "OMNI_MOE_ROUTING_EXACT": "1"
+        }
+      },
+      "worldsense": {
+        "model_args": {
+          "attn_implementation": "flash_attention_2",
+          "device_map": "cuda:0",
+          "model_dtype": "bf16",
+          "pretrained": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+          "use_custom_video_loader": false,
+          "local_files_only": false
+        },
+        "environment": {
+          "OMP_NUM_THREADS": "4",
+          "OMNI_AUDIO_TRUNCATION": "false",
+          "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+          "OMNI_QWEN3_BASELINE_AUDIO_SCALE": "1",
+          "OMNI_ADAPTIVE_AV_NO_LOG": "1",
+          "OMNI_ADAPTIVE_AV_FAST": "1",
+          "OMNI_30B_PERF_PREP_FAST": "0",
+          "OMNI_MOE_ROUTING_EXACT": "1"
+        }
+      },
+      "omnivideobench": {
+        "model_args": {
+          "attn_implementation": "flash_attention_2",
+          "device_map": "cuda:0",
+          "model_dtype": "bf16",
+          "pretrained": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+          "use_custom_video_loader": false,
+          "local_files_only": false
+        },
+        "environment": {
+          "OMP_NUM_THREADS": "4",
+          "OMNI_AUDIO_TRUNCATION": "false",
+          "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+          "OMNI_QWEN3_BASELINE_AUDIO_SCALE": "1",
+          "OMNI_ADAPTIVE_AV_NO_LOG": "1",
+          "OMNI_ADAPTIVE_AV_FAST": "1",
+          "OMNI_30B_PERF_PREP_FAST": "0",
+          "OMNI_MOE_ROUTING_EXACT": "1"
+        }
+      }
+    },
+    "10": {
+      "avut_human": {
+        "model_args": {
+          "attn_implementation": "flash_attention_2",
+          "device_map": "cuda:0",
+          "model_dtype": "bf16",
+          "pretrained": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+          "use_custom_video_loader": false,
+          "local_files_only": false
+        },
+        "environment": {
+          "OMP_NUM_THREADS": "4",
+          "OMNI_AUDIO_TRUNCATION": "false",
+          "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+          "OMNI_QWEN3_BASELINE_AUDIO_SCALE": "1",
+          "OMNI_ADAPTIVE_AV_NO_LOG": "1",
+          "OMNI_ADAPTIVE_AV_FAST": "1",
+          "OMNI_30B_PERF_PREP_FAST": "0",
+          "OMNI_MOE_ROUTING_EXACT": "1"
+        }
+      },
+      "worldsense": {
+        "model_args": {
+          "attn_implementation": "flash_attention_2",
+          "device_map": "cuda:0",
+          "model_dtype": "bf16",
+          "pretrained": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+          "use_custom_video_loader": false,
+          "local_files_only": false
+        },
+        "environment": {
+          "OMP_NUM_THREADS": "4",
+          "OMNI_AUDIO_TRUNCATION": "false",
+          "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+          "OMNI_QWEN3_BASELINE_AUDIO_SCALE": "1",
+          "OMNI_ADAPTIVE_AV_NO_LOG": "1",
+          "OMNI_ADAPTIVE_AV_FAST": "1",
+          "OMNI_30B_PERF_PREP_FAST": "0",
+          "OMNI_MOE_ROUTING_EXACT": "1"
+        }
+      },
+      "omnivideobench": {
+        "model_args": {
+          "attn_implementation": "flash_attention_2",
+          "device_map": "cuda:0",
+          "model_dtype": "bf16",
+          "pretrained": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+          "use_custom_video_loader": false,
+          "local_files_only": false
+        },
+        "environment": {
+          "OMP_NUM_THREADS": "4",
+          "OMNI_AUDIO_TRUNCATION": "false",
+          "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+          "OMNI_QWEN3_BASELINE_AUDIO_SCALE": "1",
+          "OMNI_ADAPTIVE_AV_NO_LOG": "1",
+          "OMNI_ADAPTIVE_AV_FAST": "1",
+          "OMNI_30B_PERF_PREP_FAST": "0",
+          "OMNI_MOE_ROUTING_EXACT": "1"
+        }
+      }
+    }
+  }
+}

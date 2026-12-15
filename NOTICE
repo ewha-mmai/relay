@@ -1,0 +1,35 @@
+ReLay — Third-party attribution
+
+The ReLay code is distributed under Apache License 2.0 (see LICENSE).
+The entries below identify upstream implementations used by this project;
+they do not replace the licenses or copyright notices attached to those files.
+
+SEATS
+  https://github.com/xxayt/SEATS
+  Copyright (c) 2026 Zijie Xin
+  License: MIT; see third-party-license/SEATS-MIT.txt.
+
+Hugging Face Transformers / Qwen
+  https://github.com/huggingface/transformers
+  https://github.com/QwenLM/Qwen3-Omni
+  Local Qwen backbones retain their original source copyright headers.
+  License: Apache-2.0; see third-party-license/Apache-2.0.txt.
+
+NVIDIA OmniVinci
+  https://huggingface.co/nvidia/omnivinci
+  Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES.
+  Source provenance and local modifications: models/backbones/omnivinci/UPSTREAM.md.
+  Preserve the license and additional upstream artifacts in that directory.
+
+LMMs-Eval
+  https://github.com/EvolvingLMMs-Lab/lmms-eval
+  Copyright (c) 2025 LMMs-Lab.
+  Upstream distinguishes MIT pipeline code and Apache-2.0 model/task code.
+  See third-party-license/lmms-eval.txt and third_party/lmms_eval_media/UPSTREAM.md.
+
+Qwen Omni utilities
+  https://github.com/QwenLM/Qwen3-Omni
+  See third-party-license/qwen-omni-utils.txt and upstream source headers.
+
+Weights, data, and externally installed dependencies retain their respective
+upstream terms. This notice does not relicense those materials.

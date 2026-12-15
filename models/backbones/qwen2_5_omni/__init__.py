@@ -1,0 +1,1 @@
+"""Pinned Qwen model implementation."""

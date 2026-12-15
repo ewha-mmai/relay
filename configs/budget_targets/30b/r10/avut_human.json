@@ -1,0 +1,8 @@
+{
+  "schema": "relay-cost-targets-v1",
+  "model": "30b",
+  "ratio": 10,
+  "task": "avut_human",
+  "cost_definition": "normalized",
+  "tflops": 5.145676377631097
+}
