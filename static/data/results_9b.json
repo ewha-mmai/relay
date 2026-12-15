@@ -1,0 +1,249 @@
+{
+  "model": "OmniVinci-9B",
+  "source": "ReLay manuscript supplied by the authors, 2026-12-14; Table 2 (7B), Table B.1 (30B), Table B.2 (9B). Values and averages transcribed as printed.",
+  "accuracy_columns": [
+    "avut",
+    "worldsense",
+    "omnivideobench",
+    "average_pct"
+  ],
+  "rows": [
+    {
+      "retention_pct": 100,
+      "method": "Full Tokens",
+      "stage": "--",
+      "publication": null,
+      "highlight": false,
+      "bold_columns": [],
+      "tflops": "72.49",
+      "avut": "60.47",
+      "worldsense": "48.36",
+      "omnivideobench": "32.68",
+      "average_pct": "47.17"
+    },
+    {
+      "retention_pct": 25,
+      "method": "Random",
+      "stage": "Pre",
+      "publication": null,
+      "highlight": false,
+      "bold_columns": [],
+      "tflops": "14.36",
+      "avut": "52.35",
+      "worldsense": "42.53",
+      "omnivideobench": "32.31",
+      "average_pct": "42.40"
+    },
+    {
+      "retention_pct": 25,
+      "method": "VisionZip-om",
+      "stage": "Pre",
+      "publication": "CVPR\u201925",
+      "highlight": false,
+      "bold_columns": [],
+      "tflops": "14.36",
+      "avut": "55.55",
+      "worldsense": "44.79",
+      "omnivideobench": "31.81",
+      "average_pct": "44.05"
+    },
+    {
+      "retention_pct": 25,
+      "method": "DyCoke",
+      "stage": "Pre+In",
+      "publication": "CVPR\u201925",
+      "highlight": false,
+      "bold_columns": [],
+      "tflops": "14.36",
+      "avut": "56.27",
+      "worldsense": "44.48",
+      "omnivideobench": "32.38",
+      "average_pct": "44.38"
+    },
+    {
+      "retention_pct": 25,
+      "method": "OmniZip",
+      "stage": "Pre",
+      "publication": "CVPR\u201926",
+      "highlight": false,
+      "bold_columns": [
+        "omnivideobench"
+      ],
+      "tflops": "14.36",
+      "avut": "57.47",
+      "worldsense": "44.59",
+      "omnivideobench": "33.10",
+      "average_pct": "45.05"
+    },
+    {
+      "retention_pct": 25,
+      "method": "DASH",
+      "stage": "Pre",
+      "publication": "ECCV\u201926",
+      "highlight": false,
+      "bold_columns": [],
+      "tflops": "14.36",
+      "avut": "56.55",
+      "worldsense": "44.80",
+      "omnivideobench": "32.42",
+      "average_pct": "44.59"
+    },
+    {
+      "retention_pct": 25,
+      "method": "SEATS",
+      "stage": "Pre+In",
+      "publication": "arXiv\u201926",
+      "highlight": false,
+      "bold_columns": [],
+      "tflops": "23.31",
+      "avut": "59.63",
+      "worldsense": "47.64",
+      "omnivideobench": "31.63",
+      "average_pct": "46.30"
+    },
+    {
+      "retention_pct": 25,
+      "method": "OmniPack",
+      "stage": "Pre+In",
+      "publication": "arXiv\u201926",
+      "highlight": false,
+      "bold_columns": [],
+      "tflops": "18.22",
+      "avut": "58.46",
+      "worldsense": "46.12",
+      "omnivideobench": "32.32",
+      "average_pct": "45.63"
+    },
+    {
+      "retention_pct": 25,
+      "method": "ReLay",
+      "stage": "Pre+In",
+      "publication": null,
+      "highlight": true,
+      "bold_columns": [
+        "avut",
+        "worldsense",
+        "average_pct"
+      ],
+      "tflops": "15.72",
+      "avut": "60.01",
+      "worldsense": "47.74",
+      "omnivideobench": "32.42",
+      "average_pct": "46.72"
+    },
+    {
+      "retention_pct": 15,
+      "method": "Random",
+      "stage": "Pre",
+      "publication": null,
+      "highlight": false,
+      "bold_columns": [],
+      "tflops": "11.35",
+      "avut": "51.29",
+      "worldsense": "40.98",
+      "omnivideobench": "30.63",
+      "average_pct": "40.97"
+    },
+    {
+      "retention_pct": 15,
+      "method": "SEATS",
+      "stage": "Pre+In",
+      "publication": "arXiv\u201926",
+      "highlight": false,
+      "bold_columns": [],
+      "tflops": "16.38",
+      "avut": "58.55",
+      "worldsense": "46.08",
+      "omnivideobench": "32.04",
+      "average_pct": "45.56"
+    },
+    {
+      "retention_pct": 15,
+      "method": "OmniPack",
+      "stage": "Pre+In",
+      "publication": "arXiv\u201926",
+      "highlight": false,
+      "bold_columns": [],
+      "tflops": "12.96",
+      "avut": "57.13",
+      "worldsense": "44.46",
+      "omnivideobench": "33.08",
+      "average_pct": "44.89"
+    },
+    {
+      "retention_pct": 15,
+      "method": "ReLay",
+      "stage": "Pre+In",
+      "publication": null,
+      "highlight": true,
+      "bold_columns": [
+        "avut",
+        "worldsense",
+        "omnivideobench",
+        "average_pct"
+      ],
+      "tflops": "13.11",
+      "avut": "58.59",
+      "worldsense": "46.60",
+      "omnivideobench": "33.65",
+      "average_pct": "46.28"
+    },
+    {
+      "retention_pct": 10,
+      "method": "Random",
+      "stage": "Pre",
+      "publication": null,
+      "highlight": false,
+      "bold_columns": [],
+      "tflops": "7.22",
+      "avut": "47.93",
+      "worldsense": "40.47",
+      "omnivideobench": "31.03",
+      "average_pct": "39.81"
+    },
+    {
+      "retention_pct": 10,
+      "method": "SEATS",
+      "stage": "Pre+In",
+      "publication": "arXiv\u201926",
+      "highlight": false,
+      "bold_columns": [],
+      "tflops": "11.84",
+      "avut": "56.46",
+      "worldsense": "45.32",
+      "omnivideobench": "30.90",
+      "average_pct": "44.23"
+    },
+    {
+      "retention_pct": 10,
+      "method": "OmniPack",
+      "stage": "Pre+In",
+      "publication": "arXiv\u201926",
+      "highlight": false,
+      "bold_columns": [],
+      "tflops": "9.45",
+      "avut": "54.97",
+      "worldsense": "43.32",
+      "omnivideobench": "29.04",
+      "average_pct": "42.44"
+    },
+    {
+      "retention_pct": 10,
+      "method": "ReLay",
+      "stage": "Pre+In",
+      "publication": null,
+      "highlight": true,
+      "bold_columns": [
+        "avut",
+        "worldsense",
+        "omnivideobench",
+        "average_pct"
+      ],
+      "tflops": "8.45",
+      "avut": "57.64",
+      "worldsense": "45.55",
+      "omnivideobench": "34.02",
+      "average_pct": "45.74"
+    }
+  ]
+}

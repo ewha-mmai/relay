@@ -1,0 +1,249 @@
+{
+  "model": "Qwen2.5-Omni-7B",
+  "source": "ReLay manuscript supplied by the authors, 2026-12-14; Table 2 (7B), Table B.1 (30B), Table B.2 (9B). Values and averages transcribed as printed.",
+  "accuracy_columns": [
+    "avut",
+    "worldsense",
+    "omnivideobench",
+    "average_pct"
+  ],
+  "rows": [
+    {
+      "retention_pct": 100,
+      "method": "Full Tokens",
+      "stage": "--",
+      "tflops": "72.49",
+      "avut": "61.28",
+      "worldsense": "45.77",
+      "omnivideobench": "31.14",
+      "average_pct": "46.06",
+      "publication": null,
+      "highlight": false,
+      "bold_columns": []
+    },
+    {
+      "retention_pct": 25,
+      "method": "Random",
+      "stage": "Pre",
+      "tflops": "14.36",
+      "avut": "52.56",
+      "worldsense": "39.87",
+      "omnivideobench": "31.75",
+      "average_pct": "41.39",
+      "publication": null,
+      "highlight": false,
+      "bold_columns": []
+    },
+    {
+      "retention_pct": 25,
+      "method": "VisionZip-om",
+      "stage": "Pre",
+      "tflops": "14.36",
+      "avut": "53.76",
+      "worldsense": "40.82",
+      "omnivideobench": "31.15",
+      "average_pct": "41.91",
+      "publication": "CVPR'25",
+      "highlight": false,
+      "bold_columns": []
+    },
+    {
+      "retention_pct": 25,
+      "method": "DyCoke",
+      "stage": "Pre+In",
+      "tflops": "14.36",
+      "avut": "56.99",
+      "worldsense": "42.75",
+      "omnivideobench": "33.26",
+      "average_pct": "44.33",
+      "publication": "CVPR'25",
+      "highlight": false,
+      "bold_columns": []
+    },
+    {
+      "retention_pct": 25,
+      "method": "OmniZip",
+      "stage": "Pre",
+      "tflops": "14.36",
+      "avut": "57.72",
+      "worldsense": "43.81",
+      "omnivideobench": "31.23",
+      "average_pct": "44.25",
+      "publication": "CVPR'26",
+      "highlight": false,
+      "bold_columns": []
+    },
+    {
+      "retention_pct": 25,
+      "method": "DASH",
+      "stage": "Pre",
+      "tflops": "14.36",
+      "avut": "56.18",
+      "worldsense": "44.22",
+      "omnivideobench": "31.15",
+      "average_pct": "43.85",
+      "publication": "ECCV'26",
+      "highlight": false,
+      "bold_columns": []
+    },
+    {
+      "retention_pct": 25,
+      "method": "OmniPack",
+      "stage": "Pre+In",
+      "tflops": "18.22",
+      "avut": "56.71",
+      "worldsense": "44.59",
+      "omnivideobench": "32.24",
+      "average_pct": "44.51",
+      "publication": "arXiv'2608",
+      "highlight": false,
+      "bold_columns": []
+    },
+    {
+      "retention_pct": 25,
+      "method": "SEATS",
+      "stage": "Pre+In",
+      "tflops": "23.31",
+      "avut": "59.27",
+      "worldsense": "44.70",
+      "omnivideobench": "32.86",
+      "average_pct": "45.61",
+      "publication": "arXiv'2605",
+      "highlight": false,
+      "bold_columns": []
+    },
+    {
+      "retention_pct": 25,
+      "method": "ReLay",
+      "stage": "Pre+In",
+      "tflops": "15.86",
+      "avut": "60.62",
+      "worldsense": "44.88",
+      "omnivideobench": "33.95",
+      "average_pct": "46.48",
+      "publication": null,
+      "highlight": true,
+      "bold_columns": [
+        "avut",
+        "omnivideobench",
+        "average_pct",
+        "worldsense"
+      ]
+    },
+    {
+      "retention_pct": 15,
+      "method": "Random",
+      "stage": "Pre",
+      "tflops": "9.79",
+      "avut": "49.54",
+      "worldsense": "37.32",
+      "omnivideobench": "31.54",
+      "average_pct": "39.47",
+      "publication": null,
+      "highlight": false,
+      "bold_columns": []
+    },
+    {
+      "retention_pct": 15,
+      "method": "OmniPack",
+      "stage": "Pre+In",
+      "tflops": "12.96",
+      "avut": "55.87",
+      "worldsense": "43.04",
+      "omnivideobench": "30.25",
+      "average_pct": "43.05",
+      "publication": "arXiv'2608",
+      "highlight": false,
+      "bold_columns": []
+    },
+    {
+      "retention_pct": 15,
+      "method": "SEATS",
+      "stage": "Pre+In",
+      "tflops": "13.11",
+      "avut": "56.71",
+      "worldsense": "43.32",
+      "omnivideobench": "31.24",
+      "average_pct": "43.76",
+      "publication": "arXiv'2605",
+      "highlight": false,
+      "bold_columns": []
+    },
+    {
+      "retention_pct": 15,
+      "method": "ReLay",
+      "stage": "Pre+In",
+      "tflops": "10.93",
+      "avut": "57.10",
+      "worldsense": "43.46",
+      "omnivideobench": "34.04",
+      "average_pct": "44.87",
+      "publication": null,
+      "highlight": true,
+      "bold_columns": [
+        "avut",
+        "omnivideobench",
+        "average_pct",
+        "worldsense"
+      ]
+    },
+    {
+      "retention_pct": 10,
+      "method": "Random",
+      "stage": "Pre",
+      "tflops": "6.58",
+      "avut": "47.32",
+      "worldsense": "36.31",
+      "omnivideobench": "31.47",
+      "average_pct": "38.37",
+      "publication": null,
+      "highlight": false,
+      "bold_columns": []
+    },
+    {
+      "retention_pct": 10,
+      "method": "OmniPack",
+      "stage": "Pre+In",
+      "tflops": "9.45",
+      "avut": "52.81",
+      "worldsense": "41.90",
+      "omnivideobench": "30.11",
+      "average_pct": "41.61",
+      "publication": "arXiv'2608",
+      "highlight": false,
+      "bold_columns": []
+    },
+    {
+      "retention_pct": 10,
+      "method": "SEATS",
+      "stage": "Pre+In",
+      "tflops": "8.45",
+      "avut": "53.74",
+      "worldsense": "42.96",
+      "omnivideobench": "32.08",
+      "average_pct": "42.93",
+      "publication": "arXiv'2605",
+      "highlight": false,
+      "bold_columns": [
+        "worldsense"
+      ]
+    },
+    {
+      "retention_pct": 10,
+      "method": "ReLay",
+      "stage": "Pre+In",
+      "tflops": "6.97",
+      "avut": "54.13",
+      "worldsense": "42.87",
+      "omnivideobench": "32.32",
+      "average_pct": "43.11",
+      "publication": null,
+      "highlight": true,
+      "bold_columns": [
+        "avut",
+        "omnivideobench",
+        "average_pct"
+      ]
+    }
+  ]
+}
