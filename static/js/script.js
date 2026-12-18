@@ -114,8 +114,6 @@ selectModel('7b');
 // The original figure stays readable while the focus follows each execution stage.
 const framework = document.querySelector('.framework-animation');
 if (framework) {
-  const stageButtons = [...framework.querySelectorAll('.framework-steps button')];
-  const playButton = framework.querySelector('.framework-play');
   const description = framework.querySelector('.framework-description');
   const descriptions = [
     'Most audio tokens are retained before the LLM.',
@@ -131,22 +129,13 @@ if (framework) {
   function showStage(next) {
     stage = next;
     framework.dataset.stage = String(stage);
-    stageButtons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === stage)));
     description.textContent = descriptions[stage];
   }
   function updatePlayback() {
     clearInterval(timer);
     framework.classList.toggle('is-paused', !playing || !visible || document.hidden);
-    playButton.textContent = playing ? 'Pause ⏸' : 'Play ▶';
-    playButton.setAttribute('aria-label', playing ? 'Pause framework animation' : 'Play framework animation');
     if (playing && visible && !document.hidden) timer = setInterval(() => showStage((stage + 1) % 4), 3500);
   }
-  stageButtons.forEach((button, index) => button.addEventListener('click', () => {
-    playing = false;
-    showStage(index);
-    updatePlayback();
-  }));
-  playButton.addEventListener('click', () => { playing = !playing; updatePlayback(); });
   document.addEventListener('visibilitychange', updatePlayback);
   motion.addEventListener('change', event => { if(event.matches) playing = false; updatePlayback(); });
   if ('IntersectionObserver' in window) {
@@ -229,3 +218,26 @@ if (methodNavLink) {
   });
 }
 
+
+// Align Results to its visible heading below the sticky navigation.
+function alignResults(smooth = true) {
+  const heading = document.querySelector('#results .eyebrow');
+  if (!heading) return;
+  const headerHeight = document.querySelector('header')?.getBoundingClientRect().height || 0;
+  const top = window.scrollY + heading.getBoundingClientRect().top - headerHeight - 24;
+  window.scrollTo({ top: Math.max(0, top), behavior: smooth && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant' });
+}
+document.querySelectorAll('a[href="#results"]').forEach(link => {
+  link.addEventListener('click', event => {
+    event.preventDefault();
+    if (location.hash !== '#results') history.pushState(null, '', '#results');
+    alignResults();
+  });
+});
+window.addEventListener('load', async () => {
+  await document.fonts.ready;
+  if (location.hash === '#results') alignResults(false);
+});
+window.addEventListener('hashchange', () => {
+  if (location.hash === '#results') alignResults();
+});

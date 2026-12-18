@@ -239,7 +239,8 @@ footer p { max-width: 550px; }
 @keyframes framework-travel { from { left: 20%; } to { left: 94%; } }
 .framework-controls { display: flex; align-items: center; gap: 18px; margin: 18px auto 0; max-width: 980px; }
 .framework-steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; flex: 1; }
-.framework-steps button { cursor: pointer; border: 1px solid var(--line); border-radius: 5px; background: white; padding: 8px 10px; text-align: left; color: var(--muted); font-size: 14px; }
+.framework-steps button { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 76px; cursor: pointer; border: 1px solid var(--line); border-radius: 5px; background: white; padding: 8px 10px; text-align: center; color: var(--muted); font-size: 14px; }
+.framework-steps button strong { display: block; font-size: 18px; line-height: 1.35; font-weight: 700; }
 .framework-steps button span { display: block; font-size: 18px; font-weight: 600; margin-top: 2px; }
 .framework-steps button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: var(--tint); }
 .framework-play { cursor: pointer; border: 0; background: none; color: var(--muted); font-size: 13px; padding: 10px 0; min-width: 70px; }
@@ -286,7 +287,7 @@ footer p { max-width: 550px; }
 
 /* Paper title, authors, and forthcoming publication links. */
 .hero h1 { max-width: 1100px; }
-.hero .title-name { display: block; font-size: clamp(52px, 6vw, 76px); font-weight: 700; color: inherit; letter-spacing: -0.055em; line-height: 1.05; margin: 0 0 18px; }
+.hero .title-name { display: block; font-size: clamp(60px, 6.8vw, 86px); font-weight: 700; color: inherit; letter-spacing: -0.055em; line-height: 1.05; margin: 0 0 18px; }
 .hero .title-rest { display: block; font-size: inherit; color: #000; }
 .hero h1 { font-family: "DM Sans", "Helvetica Neue", Arial, sans-serif; font-size: clamp(34px, 3.5vw, 50px); font-weight: 500; line-height: 1.15; letter-spacing: -0.055em; color: var(--audio); }
 .paper-authors { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin-top: 32px; font-size: 22px; font-weight: 500; }
@@ -324,7 +325,7 @@ footer p { max-width: 550px; }
 @media (min-width: 901px) {
   .hero { padding-top: 24px; }
   .hero h1 { font-size: clamp(35px, 3vw, 44px); line-height: 1.15; }
-  .hero .title-name { font-size: 62px; margin-bottom: 12px; }
+  .hero .title-name { font-size: 70px; margin-bottom: 12px; }
   .paper-subtitle { margin: 14px auto 16px; font-size: 17px; }
   .paper-authors { gap: 8px 22px; }
   .paper-affiliations { margin-top: 4px; line-height: 1.45; }
@@ -339,7 +340,7 @@ footer p { max-width: 550px; }
 }
 @media (min-width: 901px) and (max-height: 850px) {
   .hero { padding-top: 16px; }
-  .hero .title-name { font-size: 51px; margin-bottom: 8px; }
+  .hero .title-name { font-size: 60px; margin-bottom: 8px; }
   .hero h1 { font-size: 35px; }
   .paper-subtitle { margin: 10px auto 12px; font-size: 16px; }
   .hero .framework-animation { max-width: 900px; margin-top: 14px; }
@@ -520,9 +521,9 @@ body.dark-mode .method-diagram { background: white; border-radius: 6px; }
 
 #method > .section-intro { font-size: 21px; }
 
-/* Light grey page canvas; retain figure backgrounds and dark mode. */
-body { background: #f2f2f2; }
-header { background: rgba(242,242,242,.97); }
+/* White page canvas alternates with softly tinted sections. */
+body { background: #fff; }
+header { background: rgba(255,255,255,.97); }
 body.dark-mode { background: #19151f; }
 
 /* Compact results: all three model tables use the same visible height. */
@@ -626,3 +627,88 @@ body.dark-mode #results tr.full { color: #b8b1c8; }
 body.dark-mode #results tr.ours { background: #383047; }
 body.dark-mode #results .model-tabs { border-color: var(--line); }
 body.dark-mode #results .model-tab-indicator { background: #6754a0; }
+
+/* Benchmark results share the open layout and pill tabs of Observations. */
+#results { background: var(--tint); }
+#results > .section { padding-block: 54px; }
+#results h2 { margin-bottom: 16px; }
+#results .section-intro { max-width: none; font-size: 20px; line-height: 1.5; margin-bottom: 24px; }
+#results .results-card { max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; overflow: visible; }
+#results .model-tabs { justify-content: center; gap: 4px; padding: 0 0 12px; margin: 0 0 20px; border-bottom: 1px solid var(--line); }
+#results .model-tabs button { padding: 11px 16px; border: 0; border-radius: 999px; color: var(--ink); font-size: 15px; font-weight: 400; line-height: 1.5; }
+#results .model-tabs button[aria-selected="true"] { background: #402466; color: #fff; }
+#results .model-tabs button:hover:not([aria-selected="true"]) { background: rgba(97,86,160,.08); }
+#results .model-tab-indicator { display: none; }
+#results .table-toolbar { justify-content: center; margin: 0 0 16px; }
+#results .table-toolbar h3 { color: var(--accent); font-size: 18px; }
+#results .table-scroll { border: 0; border-radius: 7px; padding: 14px; }
+#results .table-note { margin-top: 16px; text-align: center; font-size: 14px; line-height: 1.6; }
+body.dark-mode #results .results-card { background: transparent; }
+@media (max-width: 760px) {
+  #results > .section { padding-block: 36px; }
+  #results .model-tabs { flex-wrap: wrap; gap: 6px; }
+  #results .model-tabs button { padding: 9px 12px; font-size: 14px; }
+  #results .table-scroll { padding: 10px; }
+}
+
+#qualitative .qualitative-figure figcaption { text-align: center; }
+
+/* Retention controls match the Observation and Results pill tabs. */
+#qualitative .qualitative-tabs { gap: 4px; padding: 0 0 12px; border-color: var(--line); }
+#qualitative .qualitative-tabs label { border: 0; border-radius: 999px; padding: 11px 16px; background: transparent; color: var(--ink); font-size: 15px; font-weight: 400; line-height: 1.5; }
+#qualitative #qual-ratio-25:checked ~ .qualitative-tabs label[for="qual-ratio-25"],
+#qualitative #qual-ratio-15:checked ~ .qualitative-tabs label[for="qual-ratio-15"],
+#qualitative #qual-ratio-10:checked ~ .qualitative-tabs label[for="qual-ratio-10"] { background: #402466; color: #fff; font-weight: 400; }
+#qualitative .qualitative-tabs label:hover { background: rgba(97,86,160,.08); }
+@media (max-width: 760px) {
+  #qualitative .qualitative-tabs { gap: 6px; }
+  #qualitative .qualitative-tabs label { padding: 9px 12px; font-size: 14px; }
+}
+
+/* Read the method from stage tabs to architecture to explanation. */
+#method .method-explorer { display: flex; flex-direction: column; gap: 24px; }
+#method .method-stage-tabs { display: flex; flex-wrap: wrap; justify-content: center; width: 100%; gap: 4px; margin: 0; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+#method .method-stage-tabs button { font-size: 15px; line-height: 1.5; padding: 11px 16px; }
+#method .method-stage-tabs button:hover:not([aria-pressed="true"]) { background: rgba(97,86,160,.08); }
+#method .method-visual { width: 100%; padding: 18px; border: 0; border-radius: 7px; }
+#method .method-visual .method-diagram { margin-block: 0 18px; }
+#method .method-visual figcaption { text-align: center; }
+#method .method-details { width: 100%; max-width: 940px; }
+#method .method-detail { padding: 24px 0 0; }
+#method .method-detail[hidden] { display: none; }
+#method .method-detail h3 br { display: inline; }
+#method .method-detail h3 br::after { content: " "; }
+#method .method-detail p:not(.stage-label) { font-size: 19px; line-height: 1.65; }
+@media (max-width: 600px) {
+  #method .method-stage-tabs { display: grid; grid-template-columns: 1fr 1fr; }
+  #method .method-stage-tabs button { font-size: 14px; padding: 9px 12px; }
+  #method .method-visual { padding: 12px; }
+  #method .method-detail p:not(.stage-label) { font-size: 17px; }
+}
+
+/* Rounded dark publication links, matching VoxStudio. */
+.hero-actions .paper-resource { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 7px 20px; border: 1px solid transparent; border-radius: 999px; background: #363636; color: #fff; font-size: 16px; font-weight: 400; line-height: 1.5; text-decoration: none; }
+.hero-actions .paper-resource:hover { background: #292929; border-color: transparent; color: #fff; }
+.hero-actions .paper-resource:disabled { opacity: 1; }
+.hero-actions .paper-resource:disabled:hover { background: #363636; border-color: transparent; }
+.hero-actions .paper-resource svg { width: 18px; height: 18px; }
+.hero-actions .paper-resource span { color: inherit; font-size: inherit; font-weight: inherit; }
+
+/* Align the hero architecture with the full content width below. */
+.hero .framework-animation { width: 100%; max-width: none; }
+
+/* Allocate widths by aspect ratio so both 10% examples have equal heights. */
+#qualitative #qual-figure-10 .qualitative-original-row > a:first-child { flex: 2.106995885 1 0; }
+#qualitative #qual-figure-10 .qualitative-original-row > a:nth-child(2) { flex: 2.186875892 1 0; }
+
+#overview .comparison figcaption { text-align: center; }
+
+#overview .teaser figcaption { text-align: center; }
+
+#overview .abstract summary { padding-inline: 20px; }
+
+#qualitative .qualitative-tabs { width: 100%; max-width: none; }
+
+#method .method-details { max-width: none; }
+
+#results th { font-size: 14px; line-height: 1.4; }

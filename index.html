@@ -1,209 +1,436 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ReLay keeps the audio–video token budget revisable across LLM depth through video restoration and input-dependent modality reallocation.">
+  <meta name="description"
+    content="ReLay keeps the audio–video token budget revisable across LLM depth through video restoration and input-dependent modality reallocation.">
   <meta name="theme-color" content="#57529d">
   <title>ReLay: Depth-wise Modality Token Reallocation for Efficient OmniLLMs</title>
   <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/css/style.css?v=20261215-dark-results">
-  <script src="static/js/script.js?v=20261215-qualitative-independent" defer></script>
-<style id="qualitative-layout">
-/* Native ratio selection: images and layout do not depend on JavaScript. */
-.qualitative-radio { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.qualitative-tabs label { padding: 9px 24px; border-radius: 24px; font-size: 14px; cursor: pointer; color: var(--muted); }
-#qualitative .qualitative-static { display: none; }
-#qual-ratio-25:checked ~ #qual-figure-25,
-#qual-ratio-15:checked ~ #qual-figure-15,
-#qual-ratio-10:checked ~ #qual-figure-10 { display: block; }
-#qual-ratio-25:checked ~ .qualitative-tabs label[for="qual-ratio-25"],
-#qual-ratio-15:checked ~ .qualitative-tabs label[for="qual-ratio-15"],
-#qual-ratio-10:checked ~ .qualitative-tabs label[for="qual-ratio-10"] { background: var(--accent); color: white; font-weight: 600; }
-#qual-ratio-25:focus-visible ~ .qualitative-tabs label[for="qual-ratio-25"],
-#qual-ratio-15:focus-visible ~ .qualitative-tabs label[for="qual-ratio-15"],
-#qual-ratio-10:focus-visible ~ .qualitative-tabs label[for="qual-ratio-10"] { outline: 2px solid var(--accent); outline-offset: 3px; }
-#qualitative .qualitative-original-row { display: flex; flex-direction: row; flex-wrap: nowrap; align-items: flex-start; width: 100%; height: auto; gap: 0; }
-#qualitative .qualitative-original-row > a { display: block; flex: 1 1 0; min-width: 0; height: auto; }
-#qualitative .qualitative-original-row img { display: block; width: 100%; height: auto; max-height: none; object-fit: contain; }
+  <link rel="stylesheet" href="static/css/style.css?v=20261218-larger-table-headings">
+  <script src="static/js/script.js?v=20261218-results-anchor" defer></script>
+  <style id="qualitative-layout">
+    /* Native ratio selection: images and layout do not depend on JavaScript. */
+    .qualitative-radio {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .qualitative-tabs label {
+      padding: 9px 24px;
+      border-radius: 24px;
+      font-size: 14px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    #qualitative .qualitative-static {
+      display: none;
+    }
+
+    #qual-ratio-25:checked~#qual-figure-25,
+    #qual-ratio-15:checked~#qual-figure-15,
+    #qual-ratio-10:checked~#qual-figure-10 {
+      display: block;
+    }
+
+    #qual-ratio-25:checked~.qualitative-tabs label[for="qual-ratio-25"],
+    #qual-ratio-15:checked~.qualitative-tabs label[for="qual-ratio-15"],
+    #qual-ratio-10:checked~.qualitative-tabs label[for="qual-ratio-10"] {
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+    }
+
+    #qual-ratio-25:focus-visible~.qualitative-tabs label[for="qual-ratio-25"],
+    #qual-ratio-15:focus-visible~.qualitative-tabs label[for="qual-ratio-15"],
+    #qual-ratio-10:focus-visible~.qualitative-tabs label[for="qual-ratio-10"] {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    #qualitative .qualitative-original-row {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: flex-start;
+      width: 100%;
+      height: auto;
+      gap: 0;
+    }
+
+    #qualitative .qualitative-original-row>a {
+      display: block;
+      flex: 1 1 0;
+      min-width: 0;
+      height: auto;
+    }
+
+    #qualitative .qualitative-original-row img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: none;
+      object-fit: contain;
+    }
 
 
-#qualitative #qual-figure-15, #qualitative #qual-figure-10 { max-width: 1200px; }
-@media (min-width: 901px) and (max-height: 850px) {
-  #qualitative #qual-figure-15, #qualitative #qual-figure-10 { max-width: 1080px; }
-}
-</style>
+    #qualitative #qual-figure-15,
+    #qualitative #qual-figure-10 {
+      max-width: 1200px;
+    }
+
+    @media (min-width: 901px) and (max-height: 850px) {
+
+      #qualitative #qual-figure-15,
+      #qualitative #qual-figure-10 {
+        max-width: 1080px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header>
-  <nav aria-label="Main navigation">
-    <a class="brand" href="#top">ReLay</a>
-    <div class="nav-links"><a href="#overview">Overview</a><a href="#observation">Observations</a><a href="#method">Method</a><a href="#results">Results</a><a href="#qualitative">Qualitative results</a></div>
-    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">☾</button>
-  </nav>
-</header>
-<main id="main">
-  <section id="top" class="hero wrap" aria-labelledby="paper-title">
-    <h1 id="paper-title"><span class="title-name">ReLay</span><span class="title-rest">Depth-wise Modality Token Reallocation<br class="desktop-break"> for Efficient OmniLLMs</span></h1>
-    <p class="paper-subtitle">Efficient OmniLLMs through video restoration and depth-wise audio–video budget reallocation.</p>
-    <div class="paper-authors" aria-label="Authors">
-      <span>Saebom Yoon<sup>1*</sup></span>
-      <span>Myungjin Lee<sup>1*</sup></span>
-      <span>Soo-Whan Chung<sup>2</sup></span>
-      <span>Jiyoung Lee<sup>1†</sup></span>
-    </div>
-    <div class="paper-affiliations">
-      <p><sup>1</sup> Division of Artificial Intelligence &amp; Software, Ewha Womans University</p>
-      <p><sup>2</sup> Naver Cloud Corporation</p>
-    </div>
-    <p class="paper-author-notes">* Equal contribution &nbsp; · &nbsp; † Corresponding author</p>
-    <div class="hero-actions" aria-label="Paper resources">
-      <button class="button paper-resource" type="button" disabled aria-label="arXiv, coming soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 3 12 18M18 3 6 21M7 7l10 10"/></svg>arXiv <span>Coming soon</span></button>
-      <a class="button paper-resource" href="https://github.com/ewha-mmai/relay" target="_blank" rel="noopener noreferrer" aria-label="View ReLay code on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.22-3.37-1.22-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.55-1.14-4.55-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.27 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>Code</a>
-    </div>
-    <div class="framework-animation" data-stage="0" aria-label="Animated walkthrough of the ReLay framework">
-      <div class="framework-viewport">
-        <div class="framework-canvas">
-          <img src="static/images/framework-animation.png" alt="ReLay framework: initial audio-dense selection, summary-based video restoration, dynamic modality reallocation, and text-only deep layers" width="7248" height="1986">
-          <div class="framework-focus" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <nav aria-label="Main navigation">
+      <a class="brand" href="#top">ReLay</a>
+      <div class="nav-links"><a href="#overview">Overview</a><a href="#observation">Observations</a><a
+          href="#method">Method</a><a href="#results">Results</a><a href="#qualitative">Qualitative results</a></div>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"
+        title="Toggle dark mode">☾</button>
+    </nav>
+  </header>
+  <main id="main">
+    <section id="top" class="hero wrap" aria-labelledby="paper-title">
+      <h1 id="paper-title"><span class="title-name">ReLay</span><span class="title-rest">Depth-wise Modality Token
+          Reallocation<br class="desktop-break"> for Efficient OmniLLMs</span></h1>
+      <p class="paper-subtitle">Efficient OmniLLMs through video restoration and depth-wise audio–video budget
+        reallocation.</p>
+      <div class="paper-authors" aria-label="Authors">
+        <span>Saebom Yoon<sup>1*</sup></span>
+        <span>Myungjin Lee<sup>1*</sup></span>
+        <span>Soo-Whan Chung<sup>2</sup></span>
+        <span>Jiyoung Lee<sup>1†</sup></span>
+      </div>
+      <div class="paper-affiliations">
+        <p><sup>1</sup> Division of Artificial Intelligence &amp; Software, Ewha Womans University</p>
+        <p><sup>2</sup> Naver Cloud Corporation</p>
+      </div>
+      <p class="paper-author-notes">* Equal contribution &nbsp; · &nbsp; † Corresponding author</p>
+      <div class="hero-actions" aria-label="Paper resources">
+        <button class="button paper-resource" type="button" disabled aria-label="arXiv, coming soon"><svg
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="m6 3 12 18M18 3 6 21M7 7l10 10" />
+          </svg>arXiv <span>(Coming Soon)</span></button>
+        <a class="button paper-resource" href="https://github.com/ewha-mmai/relay" target="_blank"
+          rel="noopener noreferrer" aria-label="View ReLay code on GitHub"><svg aria-hidden="true" viewBox="0 0 24 24"
+            fill="currentColor">
+            <path
+              d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.22-3.37-1.22-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.55-1.14-4.55-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.27 2.75 1.05a9.4 9.4 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9v2.82c0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z" />
+          </svg>Code</a>
+      </div>
+      <div class="framework-animation" data-stage="0" aria-label="Animated walkthrough of the ReLay framework">
+        <div class="framework-viewport">
+          <div class="framework-canvas">
+            <img src="static/images/framework-animation.png"
+              alt="ReLay framework: initial audio-dense selection, summary-based video restoration, dynamic modality reallocation, and text-only deep layers"
+              width="7248" height="1986">
+            <div class="framework-focus" aria-hidden="true"></div>
+          </div>
+        </div>
+        <p class="framework-description">Most audio tokens are retained before the LLM.</p>
+
+      </div>
+    </section>
+
+    <section id="overview" class="section wrap">
+      <p class="eyebrow">01 / OVERVIEW</p>
+      <h2>Depth-wise <span>reallocation.</span></h2>
+      <div class="overview-grid">
+        <div class="overview-copy">
+          <p>ReLay is a training-free method that keeps the audio–video budget split revisable throughout the LLM.</p>
+          <p>It keeps audio dense in shallow layers and carries deferred video candidates through summary tokens, from
+            which their states are restored at ℓ₁ for query-aware selection. At subsequent reduction layers ℓ₂ and ℓ₃,
+            it recomputes the audio–video split for each input using cross-modal attention normalized by layer-wise
+            calibration statistics. At ℓ₄, it removes all audio and video tokens and processes only text tokens in the
+            remaining layers.</p>
+          <div class="tags"><span>Training-free</span><span>3 omni-modal LLMs</span><span>3 benchmarks</span><span>Video
+              restoration</span><span>Dynamic reallocation</span><span>Text-only keeping</span><span>Audio priority</span></div>
+        </div>
+        <figure class="teaser"><a href="static/papers/teaser.pdf" aria-label="Open Figure 1 as PDF"><img
+              src="static/images/teaser.png"
+              alt="Radar chart comparing ReLay and four token compression baselines across three models and three benchmarks at 25% retention"
+              width="837" height="767"></a>
+          <figcaption><b>Figure 1.</b> ReLay retains at least 97.3% of full-token accuracy in all nine model–benchmark
+            settings at 25% retention. Labels show accuracy relative to the full-token model.</figcaption>
+        </figure>
+      </div>
+      <details class="abstract">
+        <summary>Abstract <span aria-hidden="true">+</span></summary>
+        <p>Omnimodal large language models (OmniLLMs) handle long audio-visual inputs into tens of thousands of tokens,
+          which dominates the time to first token (TTFT) and memory cost. Existing training-free methods determine the
+          audio-video split budget before the LLM. Tokens pruned at a shallow layer are also excluded from all later
+          selection. By examining cross-modal attention in OmniLLMs of different architectures and scales, we find that
+          such a fixed split departs from how these models distribute attention over the two modalities. Audio receives
+          most of the cross-modal attention in the shallow layers, while the audio-video balance at deeper layers varies
+          with the model and the input. Moreover, video tokens ranked low in the shallow layers often rank high later, a
+          shift that is more pronounced for longer videos and when audio is present. Building on these findings, we
+          introduce ReLay, a training-free method that keeps the modality split revisable throughout the LLM. ReLay
+          keeps audio dense in the shallow layers and carries the deferred video tokens through summary tokens, from
+          which their states are restored for later selection. Each subsequent reduction layer then reassigns the joint
+          budget according to the cross-modal attention of the current input. Evaluated on three OmniLLMs, ReLay
+          outperforms existing methods in all but one of the nine model-benchmark settings while retaining 25% of the
+          audio-video tokens.</p>
+      </details>
+      <figure class="wide-figure comparison"><a href="static/papers/comparison.pdf"><img
+            src="static/images/comparison.png"
+            alt="Pre-LLM reduction and fixed-ratio compression compared with ReLay, which restores video candidates and changes modality allocation with the query"
+            loading="lazy"></a>
+        <figcaption><b>Figure 2.</b> From one-time pruning and fixed-ratio compression to query-dependent modality
+          reallocation. Text tokens are retained.</figcaption>
+      </figure>
+    </section>
+
+    <section id="observation" class="tinted">
+      <div class="section wrap">
+        <p class="eyebrow">02 / FOUR OBSERVATIONS</p>
+        <h2>Modality roles<br><span>change with depth.</span></h2>
+        <p class="section-intro">Analysis across three OmniLLMs reveals why shallow, middle, and deep layers need
+          different token-allocation decisions.</p>
+        <div class="observation-tabs" role="tablist" aria-label="Observations">
+          <button type="button" role="tab" id="obs-tab-0" aria-controls="obs-panel-0" aria-selected="true"
+            tabindex="0">Observations 1 &amp; 3</button>
+          <button type="button" role="tab" id="obs-tab-1" aria-controls="obs-panel-1" aria-selected="false"
+            tabindex="-1">Observation 2</button>
+          <button type="button" role="tab" id="obs-tab-2" aria-controls="obs-panel-2" aria-selected="false"
+            tabindex="-1">Observation 4</button>
+        </div>
+        <div class="observation-panels">
+          <div class="observation-panel" id="obs-panel-0" role="tabpanel" aria-labelledby="obs-tab-0" tabindex="0">
+            <article class="observation-slide-item">
+              <div class="observation-combined-headings">
+                <div><span class="number-label">Observation 1.</span>
+                  <h3>Shallow layers direct most cross-modal attention to audio.</h3>
+                </div>
+                <div><span class="number-label">Observation 3.</span>
+                  <h3>Modality ratio varies by depth, input, and model.</h3>
+                </div>
+              </div>
+              <figure class="paper-figure"><a href="static/papers/attention.pdf"><img src="static/images/attention.png"
+                    alt="Three line charts show cross-modal attention preferences varying over normalized depth in Qwen2.5-Omni, OmniVinci, and Qwen3-Omni"
+                    loading="lazy"></a>
+                <figcaption><b>Figure 4 · Observations 1 &amp; 3.</b> Cross-modal attention preferences across model
+                  depth. Positive values favor the modality at the top of each axis. Analysis uses VideoMarathon
+                  calibration samples.</figcaption>
+              </figure>
+            </article>
+          </div>
+          <div class="observation-panel" id="obs-panel-1" role="tabpanel" aria-labelledby="obs-tab-1" tabindex="0"
+            hidden>
+            <article class="observation-slide-item"><span class="number-label">Observation 2.</span>
+              <h3>Audio makes video tokens excluded in shallow layers matter later.</h3>
+              <figure><a href="static/papers/reranking.pdf"><img src="static/images/reranking.png"
+                    alt="Shallow-layer low-ranked video tokens increasingly reach the middle-layer top ranks as videos get longer; audio increases this reranking"
+                    loading="lazy"></a>
+                <figcaption><b>Figure 5.</b> Under top-35% selection, the initially low-ranked share rises from 31.26%
+                  for 1–5 minute videos to 43.07% for 30–60 minute videos.</figcaption>
+              </figure>
+            </article>
+          </div>
+          <div class="observation-panel" id="obs-panel-2" role="tabpanel" aria-labelledby="obs-tab-2" tabindex="0"
+            hidden>
+            <article class="observation-slide-item"><span class="number-label">Observation 4.</span>
+              <h3>Deep layers no longer depend on audio or video.</h3>
+              <figure><a href="static/papers/late-removal.pdf"><img src="static/images/late-removal.png"
+                    alt="Accuracy and TFLOPs versus the audio/video removal layer, showing no observed accuracy loss with late removal"
+                    loading="lazy"></a>
+                <figcaption><b>Figure 6.</b> A removal-only calibration experiment, with no other compression applied.
+                  These accuracy values are separate from the benchmark results below.</figcaption>
+              </figure>
+            </article>
+          </div>
         </div>
       </div>
-      <p class="framework-description">Most audio tokens are retained before the LLM.</p>
-      <div class="framework-controls">
-        <div class="framework-steps" role="group" aria-label="Framework stages">
-          <button type="button" data-stage="0" aria-pressed="true">01 <span>Initial selection</span></button>
-          <button type="button" data-stage="1" aria-pressed="false">02 <span>Video restoration</span></button>
-          <button type="button" data-stage="2" aria-pressed="false">03 <span>Reallocation</span></button>
-          <button type="button" data-stage="3" aria-pressed="false">04 <span>Text only</span></button>
+    </section>
+
+    <section id="method" class="section wrap">
+      <p class="eyebrow">03 / THE RELAY METHOD</p>
+      <h2>Defer. Restore. <span>Reallocate.</span></h2>
+      <div class="method-explorer">
+        <div class="method-stage-tabs" role="group" aria-label="Method components"><button type="button"
+              data-method-stage="0" aria-controls="method-detail-0" aria-pressed="true">Design 1. Initial
+              selection</button><button type="button" data-method-stage="1" aria-controls="method-detail-1"
+              aria-pressed="false">Design 2. Video restoration</button><button type="button" data-method-stage="2"
+              aria-controls="method-detail-2" aria-pressed="false">Design 3. Dynamic reallocation</button><button
+              type="button" data-method-stage="3" aria-controls="method-detail-3" aria-pressed="false">Design 4.
+              Modality removal</button></div>
+        <div class="method-visual">
+          <figure class="wide-figure framework">
+            <div class="method-diagram"><img src="static/images/framework.png"
+                alt="ReLay architecture: audio-dense initial selection, summary-based video restoration at ℓ1, dynamic reallocation at ℓ2 and ℓ3, and text-only computation from ℓ4"
+                loading="lazy"><button type="button" class="method-hotspot method-hotspot-0" data-method-stage="0"
+                aria-label="Show Initial selection" aria-pressed="true"><span class="method-hotspot-label">Initial
+                  selection</span></button><button type="button" class="method-hotspot method-hotspot-1"
+                data-method-stage="1" aria-label="Show Video restoration" aria-pressed="false"><span
+                  class="method-hotspot-label">Video restoration</span></button><button type="button"
+                class="method-hotspot method-hotspot-2" data-method-stage="2" aria-label="Show Dynamic reallocation"
+                aria-pressed="false"><span class="method-hotspot-label">Dynamic reallocation</span></button><button
+                type="button" class="method-hotspot method-hotspot-3" data-method-stage="3"
+                aria-label="Show Modality removal" aria-pressed="false"><span class="method-hotspot-label">Modality
+                  removal</span></button></div>
+            <figcaption><b>Figure 3.</b> The ReLay architecture. Each design follows the observation of the same number.
+              l₁–l₄ mark the restoration, reallocation, and final removal boundaries.</figcaption>
+          </figure>
         </div>
-        <button type="button" class="framework-play" aria-label="Pause framework animation">Pause ⏸</button>
+        <div class="method-details">
+            <article id="method-detail-0" class="method-detail"><span class="design-number">01</span>
+              <p class="stage-label">SHALLOW / AUDIO-DENSE</p>
+              <h3>Preserve audio. Summarize video.</h3>
+              <p>Rank tokens using encoder attention. Compute primary tokens from the first layer, while deferred video
+                candidates skip the shallow block. Within each temporal window, group candidates by cosine similarity
+                and represent each group with its mean summary token.</p>
+            </article>
+            <article id="method-detail-1" class="method-detail" hidden><span class="design-number">02</span>
+              <p class="stage-label">l₁ / VIDEO RESTORATION</p>
+              <h3>Bring candidates back into selection.</h3>
+              <p>Add each summary token’s accumulated displacement to its candidate tokens. Remove the summaries and
+                select jointly from the primary and restored candidates using text attention.</p>
+              <div class="equation"
+                aria-label="Restored candidate state equals initial candidate state plus its summary token displacement">
+                h<sub>j</sub> ← h<sub>j</sub><sup>0</sup> + (z<sub>g</sub><sup>l₁−1</sup> − z<sub>g</sub><sup>0</sup>)
+              </div>
+            </article>
+            <article id="method-detail-2" class="method-detail" hidden><span class="design-number">03</span>
+              <p class="stage-label">ℓ₂, ℓ₃ / REALLOCATION</p>
+              <h3>Revise the split for the current input.</h3>
+              <p>Normalize text and cross-modal attention ratios by their calibrated layer-wise means. Adjust the
+                default audio share only when both signals agree; use the smaller adjustment. Select tokens within each
+                modality by text attention.</p>
+              <div class="equation"
+                aria-label="Adjusted audio share equals gamma alpha zero divided by gamma alpha zero plus one minus alpha zero">
+                α<sub>s</sub> = <span class="fraction"><span>γ · α<sub>0</sub></span><span>γ · α<sub>0</sub> + (1 −
+                    α<sub>0</sub>)</span></span></div>
+            </article>
+            <article id="method-detail-3" class="method-detail" hidden><span class="design-number">04</span>
+              <p class="stage-label">ℓ₄ / TEXT-ONLY</p>
+              <h3>Finish with text tokens only.</h3>
+              <p>Set the audio–video budget to zero in deep layers. Subsequent attention and feed-forward computation
+                process only text, and decoding no longer carries the audio–video tokens in the KV cache.</p>
+              <div class="schedule">B₁ &gt; B₂ &gt; B₃ &gt; B₄ = 0</div>
+            </article>
+          </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="overview" class="section wrap">
-    <p class="eyebrow">01 / OVERVIEW</p>
-    <h2>Depth-wise reallocation</h2>
-    <div class="overview-grid">
-      <div class="overview-copy">
-        <p>ReLay is a training-free method that keeps the audio–video budget split revisable throughout the LLM.</p>
-        <p>It keeps audio dense in shallow layers and carries deferred video candidates through summary tokens, from which their states are restored at ℓ₁ for query-aware selection. At subsequent reduction layers ℓ₂ and ℓ₃, it recomputes the audio–video split for each input using cross-modal attention normalized by layer-wise calibration statistics.</p>
-        <div class="tags"><span>Training-free</span><span>3 omni-modal LLMs</span><span>Video restoration</span><span>Dynamic reallocation</span></div>
+    <section id="results" class="tinted">
+      <div class="section wrap">
+        <p class="eyebrow">04 / BENCHMARK RESULTS</p>
+        <h2>Revisable allocation. <span>Consistent results.</span></h2>
+        <p class="section-intro">Benchmark comparisons across three OmniLLMs evaluate ReLay at different audio–video token retention ratios.</p>
+        <div class="results-card">
+          <div class="model-tabs" role="tablist" aria-label="Model results"><span class="model-tab-indicator"
+              aria-hidden="true"></span><button id="tab-7b" role="tab" aria-selected="true" aria-controls="result-panel"
+              data-model="7b">Qwen2.5-Omni-7B</button><button id="tab-30b" role="tab" aria-selected="false"
+              aria-controls="result-panel" data-model="30b" tabindex="-1">Qwen3-Omni-30B</button><button id="tab-9b"
+              role="tab" aria-selected="false" aria-controls="result-panel" data-model="9b"
+              tabindex="-1">OmniVinci-9B</button></div>
+          <div id="result-panel" role="tabpanel" aria-labelledby="tab-7b">
+            <div class="table-toolbar">
+              <h3 id="table-title">Qwen2.5-Omni-7B</h3>
+            </div>
+            <p id="table-status" role="status">Loading results…</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Benchmark comparison table">
+              <table>
+                <caption class="sr-only" id="table-caption">Performance comparison</caption>
+                <thead id="results-head"></thead>
+                <tbody id="results-body"></tbody>
+              </table>
+            </div>
+            <p class="table-note" id="table-note"></p>
+          </div>
+          <noscript>Enable JavaScript to explore the benchmark tables, or read the result JSON files in
+            static/data/.</noscript>
+        </div>
       </div>
-      <figure class="teaser"><a href="static/papers/teaser.pdf" aria-label="Open Figure 1 as PDF"><img src="static/images/teaser.png" alt="Radar chart comparing ReLay and four token compression baselines across three models and three benchmarks at 25% retention" width="837" height="767"></a><figcaption><b>Figure 1.</b> ReLay retains at least 97.3% of full-token accuracy in all nine model–benchmark settings at 25% retention. Labels show accuracy relative to the full-token model.</figcaption></figure>
-    </div>
-    <details class="abstract"><summary>Read the abstract <span aria-hidden="true">+</span></summary><p>Omnimodal large language models (OmniLLMs) handle long audio-visual inputs into tens of thousands of tokens, which dominates the time to first token (TTFT) and memory cost. Existing training-free methods determine the audio-video split budget before the LLM. Tokens pruned at a shallow layer are also excluded from all later selection. By examining cross-modal attention in OmniLLMs of different architectures and scales, we find that such a fixed split departs from how these models distribute attention over the two modalities. Audio receives most of the cross-modal attention in the shallow layers, while the audio-video balance at deeper layers varies with the model and the input. Moreover, video tokens ranked low in the shallow layers often rank high later, a shift that is more pronounced for longer videos and when audio is present. Building on these findings, we introduce ReLay, a training-free method that keeps the modality split revisable throughout the LLM. ReLay keeps audio dense in the shallow layers and carries the deferred video tokens through summary tokens, from which their states are restored for later selection. Each subsequent reduction layer then reassigns the joint budget according to the cross-modal attention of the current input. Evaluated on three OmniLLMs, ReLay outperforms existing methods in all but one of the nine model-benchmark settings while retaining 25% of the audio-video tokens.</p></details>
-    <figure class="wide-figure comparison"><a href="static/papers/comparison.pdf"><img src="static/images/comparison.png" alt="Pre-LLM reduction and fixed-ratio compression compared with ReLay, which restores video candidates and changes modality allocation with the query" loading="lazy"></a><figcaption><b>Figure 2.</b> From one-time pruning and fixed-ratio compression to query-dependent modality reallocation. Text tokens are retained.</figcaption></figure>
-  </section>
+    </section>
 
-  <section id="observation" class="tinted"><div class="section wrap">
-    <p class="eyebrow">02 / FOUR OBSERVATIONS</p>
-    <h2>Modality roles<br><span>change with depth.</span></h2>
-    <p class="section-intro">Analysis across three OmniLLMs reveals why shallow, middle, and deep layers need different token-allocation decisions.</p>
-    <div class="observation-tabs" role="tablist" aria-label="Observations">
-      <button type="button" role="tab" id="obs-tab-0" aria-controls="obs-panel-0" aria-selected="true" tabindex="0">Observations 1 &amp; 3</button>
-      <button type="button" role="tab" id="obs-tab-1" aria-controls="obs-panel-1" aria-selected="false" tabindex="-1">Observation 2</button>
-      <button type="button" role="tab" id="obs-tab-2" aria-controls="obs-panel-2" aria-selected="false" tabindex="-1">Observation 4</button>
-    </div>
-    <div class="observation-panels">
-      <div class="observation-panel" id="obs-panel-0" role="tabpanel" aria-labelledby="obs-tab-0" tabindex="0"><article class="observation-slide-item"><div class="observation-combined-headings"><div><span class="number-label">Observation 1.</span><h3>Shallow layers direct most cross-modal attention to audio.</h3></div><div><span class="number-label">Observation 3.</span><h3>Modality ratio varies by depth, input, and model.</h3></div></div><figure class="paper-figure"><a href="static/papers/attention.pdf"><img src="static/images/attention.png" alt="Three line charts show cross-modal attention preferences varying over normalized depth in Qwen2.5-Omni, OmniVinci, and Qwen3-Omni" loading="lazy"></a><figcaption><b>Figure 4 · Observations 1 &amp; 3.</b> Cross-modal attention preferences across model depth. Positive values favor the modality at the top of each axis. Analysis uses VideoMarathon calibration samples.</figcaption></figure></article></div>
-      <div class="observation-panel" id="obs-panel-1" role="tabpanel" aria-labelledby="obs-tab-1" tabindex="0" hidden><article class="observation-slide-item"><span class="number-label">Observation 2.</span><h3>Audio makes video tokens excluded in shallow layers matter later.</h3><figure><a href="static/papers/reranking.pdf"><img src="static/images/reranking.png" alt="Shallow-layer low-ranked video tokens increasingly reach the middle-layer top ranks as videos get longer; audio increases this reranking" loading="lazy"></a><figcaption><b>Figure 5.</b> Under top-35% selection, the initially low-ranked share rises from 31.26% for 1–5 minute videos to 43.07% for 30–60 minute videos.</figcaption></figure></article></div>
-      <div class="observation-panel" id="obs-panel-2" role="tabpanel" aria-labelledby="obs-tab-2" tabindex="0" hidden><article class="observation-slide-item"><span class="number-label">Observation 4.</span><h3>Deep layers no longer depend on audio or video.</h3><figure><a href="static/papers/late-removal.pdf"><img src="static/images/late-removal.png" alt="Accuracy and TFLOPs versus the audio/video removal layer, showing no observed accuracy loss with late removal" loading="lazy"></a><figcaption><b>Figure 6.</b> A removal-only calibration experiment, with no other compression applied. These accuracy values are separate from the benchmark results below.</figcaption></figure></article></div>
-    </div>
-  </div></section>
-
-  <section id="method" class="section wrap">
-    <p class="eyebrow">03 / THE RELAY METHOD</p>
-    <h2>Defer. Restore. <span>Reallocate.</span></h2>
-    <p class="section-intro">Four design choices translate the observations into one training-free pipeline.</p>
-    <div class="method-explorer">
-      <div class="method-sidebar"><div class="method-stage-tabs" role="group" aria-label="Method components"><button type="button" data-method-stage="0" aria-controls="method-detail-0" aria-pressed="true">Design 1. Initial selection</button><button type="button" data-method-stage="1" aria-controls="method-detail-1" aria-pressed="false">Design 2. Video restoration</button><button type="button" data-method-stage="2" aria-controls="method-detail-2" aria-pressed="false">Design 3. Dynamic reallocation</button><button type="button" data-method-stage="3" aria-controls="method-detail-3" aria-pressed="false">Design 4. Modality removal</button></div>
-    <div class="method-details"><article id="method-detail-0" class="method-detail"><span class="design-number">01</span><p class="stage-label">SHALLOW / AUDIO-DENSE</p><h3>Preserve audio.<br>Summarize video.</h3><p>Rank tokens using encoder attention. Compute primary tokens from the first layer, while deferred video candidates skip the shallow block. Within each temporal window, group candidates by cosine similarity and represent each group with its mean summary token.</p></article><article id="method-detail-1" class="method-detail" hidden><span class="design-number">02</span><p class="stage-label">l₁ / VIDEO RESTORATION</p><h3>Bring candidates<br>back into selection.</h3><p>Add each summary token’s accumulated displacement to its candidate tokens. Remove the summaries and select jointly from the primary and restored candidates using text attention.</p><div class="equation" aria-label="Restored candidate state equals initial candidate state plus its summary token displacement">h<sub>j</sub> ← h<sub>j</sub><sup>0</sup> + (z<sub>g</sub><sup>l₁−1</sup> − z<sub>g</sub><sup>0</sup>)</div></article><article id="method-detail-2" class="method-detail" hidden><span class="design-number">03</span><p class="stage-label">ℓ₂, ℓ₃ / REALLOCATION</p><h3>Revise the split<br>for the current input.</h3><p>Normalize text and cross-modal attention ratios by their calibrated layer-wise means. Adjust the default audio share only when both signals agree; use the smaller adjustment. Select tokens within each modality by text attention.</p><div class="equation" aria-label="Adjusted audio share equals gamma alpha zero divided by gamma alpha zero plus one minus alpha zero">α<sub>s</sub> = <span class="fraction"><span>γ · α<sub>0</sub></span><span>γ · α<sub>0</sub> + (1 − α<sub>0</sub>)</span></span></div></article><article id="method-detail-3" class="method-detail" hidden><span class="design-number">04</span><p class="stage-label">ℓ₄ / TEXT-ONLY</p><h3>Finish with<br>text tokens only.</h3><p>Set the audio–video budget to zero in deep layers. Subsequent attention and feed-forward computation process only text, and decoding no longer carries the audio–video tokens in the KV cache.</p><div class="schedule">B₁ &gt; B₂ &gt; B₃ &gt; B₄ = 0</div></article></div></div>
-      <div class="method-visual">    <figure class="wide-figure framework"><div class="method-diagram"><img src="static/images/framework.png" alt="ReLay architecture: audio-dense initial selection, summary-based video restoration at ℓ1, dynamic reallocation at ℓ2 and ℓ3, and text-only computation from ℓ4" loading="lazy"><button type="button" class="method-hotspot method-hotspot-0" data-method-stage="0" aria-label="Show Initial selection" aria-pressed="true"><span class="method-hotspot-label">Initial selection</span></button><button type="button" class="method-hotspot method-hotspot-1" data-method-stage="1" aria-label="Show Video restoration" aria-pressed="false"><span class="method-hotspot-label">Video restoration</span></button><button type="button" class="method-hotspot method-hotspot-2" data-method-stage="2" aria-label="Show Dynamic reallocation" aria-pressed="false"><span class="method-hotspot-label">Dynamic reallocation</span></button><button type="button" class="method-hotspot method-hotspot-3" data-method-stage="3" aria-label="Show Modality removal" aria-pressed="false"><span class="method-hotspot-label">Modality removal</span></button></div><figcaption><b>Figure 3.</b> The ReLay architecture. Each design follows the observation of the same number. l₁–l₄ mark the restoration, reallocation, and final removal boundaries.</figcaption></figure></div>
-    </div>
-  </section>
-
-  <section id="results" class="tinted"><div class="section wrap">
-    <p class="eyebrow">04 / BENCHMARK RESULTS</p>
-    <h2>Revisable allocation. <span>Consistent results.</span></h2>
-    <div class="results-card">
-    <div class="model-tabs" role="tablist" aria-label="Model results"><span class="model-tab-indicator" aria-hidden="true"></span><button id="tab-7b" role="tab" aria-selected="true" aria-controls="result-panel" data-model="7b">Qwen2.5-Omni-7B</button><button id="tab-30b" role="tab" aria-selected="false" aria-controls="result-panel" data-model="30b" tabindex="-1">Qwen3-Omni-30B</button><button id="tab-9b" role="tab" aria-selected="false" aria-controls="result-panel" data-model="9b" tabindex="-1">OmniVinci-9B</button></div>
-    <div id="result-panel" role="tabpanel" aria-labelledby="tab-7b">
-      <div class="table-toolbar"><h3 id="table-title">Qwen2.5-Omni-7B</h3></div>
-      <p id="table-status" role="status">Loading results…</p>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Benchmark comparison table"><table><caption class="sr-only" id="table-caption">Performance comparison</caption><thead id="results-head"></thead><tbody id="results-body"></tbody></table></div>
-      <p class="table-note" id="table-note"></p>
-    </div>
-    <noscript>Enable JavaScript to explore the benchmark tables, or read the result JSON files in static/data/.</noscript>
-    </div>
-  </div></section>
-
-  <section id="qualitative" class="section wrap">
-    <p class="eyebrow">05 / QUALITATIVE RESULTS</p>
-    <h2>Qualitative <span>results.</span></h2>
-    <input class="qualitative-radio" type="radio" name="qualitative-ratio" id="qual-ratio-25" checked>
-    <input class="qualitative-radio" type="radio" name="qualitative-ratio" id="qual-ratio-15">
-    <input class="qualitative-radio" type="radio" name="qualitative-ratio" id="qual-ratio-10">
-    <div class="qualitative-tabs" aria-label="Qualitative retention ratio">
-      <label for="qual-ratio-25">Retention ratio 25%</label>
-      <label for="qual-ratio-15">Retention ratio 15%</label>
-      <label for="qual-ratio-10">Retention ratio 10%</label>
-    </div>
-    <figure class="wide-figure qualitative-figure qualitative-static" id="qual-figure-25">
-      <div class="qualitative-original-row">
-        <a href="static/papers/qualitative.pdf"><img src="static/images/qualitative.png" alt="Qualitative comparison at 25% retention, example 1" loading="lazy"></a>
+    <section id="qualitative" class="section wrap">
+      <p class="eyebrow">05 / QUALITATIVE RESULTS</p>
+      <h2>Qualitative <span>results.</span></h2>
+      <input class="qualitative-radio" type="radio" name="qualitative-ratio" id="qual-ratio-25" checked>
+      <input class="qualitative-radio" type="radio" name="qualitative-ratio" id="qual-ratio-15">
+      <input class="qualitative-radio" type="radio" name="qualitative-ratio" id="qual-ratio-10">
+      <div class="qualitative-tabs" aria-label="Qualitative retention ratio">
+        <label for="qual-ratio-25">Retention ratio 25%</label>
+        <label for="qual-ratio-15">Retention ratio 15%</label>
+        <label for="qual-ratio-10">Retention ratio 10%</label>
       </div>
-      <figcaption>Qualitative comparison of retained tokens and answers at 25% retention.</figcaption>
-    </figure>
-    <figure class="wide-figure qualitative-figure qualitative-static" id="qual-figure-15">
-      <div class="qualitative-original-row">
-        <a href="static/papers/app_qual_p1_15.pdf"><img src="static/images/app_qual_p1_15.png" alt="Qualitative comparison at 15% retention, example 1" loading="lazy"></a>
-        <a href="static/papers/app_qual_p2_15.pdf"><img src="static/images/app_qual_p2_15.png" alt="Qualitative comparison at 15% retention, example 2" loading="lazy"></a>
-      </div>
-      <figcaption>Qualitative comparison of retained tokens and answers at 15% retention.</figcaption>
-    </figure>
-    <figure class="wide-figure qualitative-figure qualitative-static" id="qual-figure-10">
-      <div class="qualitative-original-row">
-        <a href="static/papers/app_qual_p3_10.pdf"><img src="static/images/app_qual_p3_10.png" alt="Qualitative comparison at 10% retention, example 1" loading="lazy"></a>
-        <a href="static/papers/app_qual_p4_10.pdf"><img src="static/images/app_qual_p4_10.png" alt="Qualitative comparison at 10% retention, example 2" loading="lazy"></a>
-      </div>
-      <figcaption>Qualitative comparison of retained tokens and answers at 10% retention.</figcaption>
-    </figure>
-  </section>
+      <figure class="wide-figure qualitative-figure qualitative-static" id="qual-figure-25">
+        <div class="qualitative-original-row">
+          <a href="static/papers/qualitative.pdf"><img src="static/images/qualitative.png"
+              alt="Qualitative comparison at 25% retention, example 1" loading="lazy"></a>
+        </div>
+        <figcaption>Qualitative comparison of retained tokens and answers at 25% retention.</figcaption>
+      </figure>
+      <figure class="wide-figure qualitative-figure qualitative-static" id="qual-figure-15">
+        <div class="qualitative-original-row">
+          <a href="static/papers/app_qual_p1_15.pdf"><img src="static/images/app_qual_p1_15.png"
+              alt="Qualitative comparison at 15% retention, example 1" loading="lazy"></a>
+          <a href="static/papers/app_qual_p2_15.pdf"><img src="static/images/app_qual_p2_15.png"
+              alt="Qualitative comparison at 15% retention, example 2" loading="lazy"></a>
+        </div>
+        <figcaption>Qualitative comparison of retained tokens and answers at 15% retention.</figcaption>
+      </figure>
+      <figure class="wide-figure qualitative-figure qualitative-static" id="qual-figure-10">
+        <div class="qualitative-original-row">
+          <a href="static/papers/app_qual_p3_10.pdf"><img src="static/images/app_qual_p3_10.png"
+              alt="Qualitative comparison at 10% retention, example 1" loading="lazy"></a>
+          <a href="static/papers/app_qual_p4_10.pdf"><img src="static/images/app_qual_p4_10.png"
+              alt="Qualitative comparison at 10% retention, example 2" loading="lazy"></a>
+        </div>
+        <figcaption>Qualitative comparison of retained tokens and answers at 10% retention.</figcaption>
+      </figure>
+    </section>
 
-</main>
-<footer class="wrap"><a href="#top">Back to top ↑</a></footer>
+  </main>
+  <footer class="wrap"><a href="#top">Back to top ↑</a></footer>
 
-<script>
-(() => {
-  const section = document.getElementById('qualitative');
-  if (!section) return;
-  function centerQualitative(smooth = true) {
-    const heading = section.querySelector('.eyebrow');
-    const figure = [...section.querySelectorAll('.qualitative-static')].find(item => getComputedStyle(item).display !== 'none');
-    if (!heading || !figure) return;
-    const headerHeight = document.querySelector('header')?.getBoundingClientRect().height || 0;
-    const top = heading.getBoundingClientRect().top + window.scrollY;
-    const bottom = figure.getBoundingClientRect().bottom + window.scrollY;
-    const gap = Math.max(24, (window.innerHeight - headerHeight - (bottom - top)) / 2);
-    // The final section needs enough trailing space to reach its centered position.
-    section.style.paddingBottom = `${Math.max(100, gap + 24)}px`;
-    window.scrollTo({top: Math.max(0, top - headerHeight - gap), behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto'});
-  }
-  document.querySelectorAll('header a[href="#qualitative"]').forEach(link => {
-    link.addEventListener('click', event => {
-      event.preventDefault();
-      if (location.hash !== '#qualitative') history.pushState(null, '', '#qualitative');
-      centerQualitative();
-    });
-  });
-  section.querySelectorAll('.qualitative-radio').forEach(input => input.addEventListener('change', () => requestAnimationFrame(() => centerQualitative())));
-  window.addEventListener('load', () => { if (location.hash === '#qualitative') centerQualitative(false); });
-})();
-</script>
+  <script>
+    (() => {
+      const section = document.getElementById('qualitative');
+      if (!section) return;
+      function centerQualitative(smooth = true) {
+        const heading = section.querySelector('.eyebrow');
+        const figure = [...section.querySelectorAll('.qualitative-static')].find(item => getComputedStyle(item).display !== 'none');
+        if (!heading || !figure) return;
+        const headerHeight = document.querySelector('header')?.getBoundingClientRect().height || 0;
+        const top = heading.getBoundingClientRect().top + window.scrollY;
+        const bottom = figure.getBoundingClientRect().bottom + window.scrollY;
+        const gap = Math.max(24, (window.innerHeight - headerHeight - (bottom - top)) / 2);
+        // The final section needs enough trailing space to reach its centered position.
+        section.style.paddingBottom = `${Math.max(100, gap + 24)}px`;
+        window.scrollTo({ top: Math.max(0, top - headerHeight - gap), behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
+      }
+      document.querySelectorAll('header a[href="#qualitative"]').forEach(link => {
+        link.addEventListener('click', event => {
+          event.preventDefault();
+          if (location.hash !== '#qualitative') history.pushState(null, '', '#qualitative');
+          centerQualitative();
+        });
+      });
+      section.querySelectorAll('.qualitative-radio').forEach(input => input.addEventListener('change', () => requestAnimationFrame(() => centerQualitative())));
+      window.addEventListener('load', () => { if (location.hash === '#qualitative') centerQualitative(false); });
+    })();
+  </script>
 </body>
+
 </html>
